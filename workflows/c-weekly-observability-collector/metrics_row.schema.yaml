@@ -1,0 +1,16 @@
+# One row per resource x ISO week in {{METRICS_DB}}
+resource: string          # resolved name from IaC
+type: enum[job, pipeline, query_fingerprint, stream, bucket, function, build_project, workgroup]
+iac_file: string
+week_start: date
+runs: int
+failed_runs: int
+avg_duration_min: float
+p90_duration_min: float
+dpu_hours: float
+gb_scanned: float
+estimated_cost_usd: float # computed, method stated
+growth_pct: float
+evidence_level: enum[Measured, Inferred, Hypothesis, Not measured]
+analyzed: bool            # set by workflow D
+notes: string             # aggregates only

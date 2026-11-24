@@ -1,0 +1,57 @@
+# Routing guide: maps business questions to the right table.
+# All fake names below are examples.
+
+global_gotchas:
+  - "months are VARCHAR 'YYYY-MM' in most tables"
+  - "churn rows are synthetic: amount = 0, previous_amount = last real amount; filter them with WHERE NOT is_churn when summing"
+  - "'retention' has two meanings: revenue retention (money) and usage retention (activity). Do not mix them."
+  - "legacy_churn_monthly is legacy and undercounts: do not use"
+
+master_tables:
+  revenue:
+    master: sales_mart.revenue_monthly_v
+    grain: customer_id + month + product_type
+    note: "Verified against the live catalog on {{VERIFIED_DATE}}."
+
+routing:
+  revenue_monthly:
+    description: "Monthly recurring revenue, movements and customer counts."
+    primary_table: sales_mart.revenue_monthly_v
+    grain: customer_id + month + product_type
+    key_columns: [month, customer_id, amount, product_type, is_churn, country_code]
+    canonical_queries:
+      - label: "Total revenue for a month"
+        sql: |
+          SELECT SUM(amount) AS total_revenue
+          FROM sales_mart.revenue_monthly_v
+          WHERE month = '2026-01'
+            AND NOT is_churn;
+      - label: "Revenue and customers by country"
+        sql: |
+          SELECT country_code,
+                 COUNT(DISTINCT customer_id) AS customers,
+                 SUM(amount)                 AS revenue
+          FROM sales_mart.revenue_monthly_v
+          WHERE month = '2026-01'
+            AND NOT is_churn
+          GROUP BY country_code
+          ORDER BY revenue DESC;
+
+  churn_rate:
+    description: "Customer churn rate. Name the denominator in every answer."
+    primary_table: product_mart.churned_customers_monthly
+    denominator_table: sales_mart.customer_monthly
+    canonical_queries:
+      - label: "Churn rate for a month"
+        sql: |
+          SELECT n.churned * 1.0 / NULLIF(d.active_prev, 0) AS churn_rate
+          FROM (SELECT COUNT(DISTINCT customer_id) AS churned
+                FROM product_mart.churned_customers_monthly
+                WHERE churn_month = '2026-01') n
+          CROSS JOIN (SELECT COUNT(DISTINCT customer_id) AS active_prev
+                      FROM sales_mart.customer_monthly
+                      WHERE month = '2025-12' AND is_active) d;
+
+cross_table_join_keys:
+  - "revenue.customer_id = customer_monthly.customer_id"
+  - "revenue.month = customer_monthly.month"

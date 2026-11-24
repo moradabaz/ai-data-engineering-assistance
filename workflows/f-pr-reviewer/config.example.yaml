@@ -1,0 +1,7 @@
+repo: "{{REPO}}"
+trigger_filter:
+  pr_author: "{{GIT_USERNAME}}"
+  events: ["pull_request.opened", "pull_request.synchronize", "pull_request_review_comment.created", "issue_comment.created"]
+  ignore_if_body_contains: "{{REVIEW_SIGNATURE}}"
+review_event: "COMMENT"
+review_signature: "_Automated review by {{ASSISTANT_NAME}}_"

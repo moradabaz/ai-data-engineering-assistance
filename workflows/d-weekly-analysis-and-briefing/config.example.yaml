@@ -1,0 +1,13 @@
+analysis_cron: "{{ANALYSIS_CRON}}"
+timezone: "{{TIMEZONE}}"
+metrics_db: "{{METRICS_DB}}"
+briefing_page: "{{BRIEFING_PAGE}}"
+requests_db: "{{REQUESTS_DB}}"
+owner_role: "data engineer"
+summary_language: "en"
+urgency:
+  sigma_threshold: 2
+  baseline_weeks: 4
+  verify_after_runs: 10
+  verify_after_weeks: 2
+chat_channel: "{{CHAT_CHANNEL}}"

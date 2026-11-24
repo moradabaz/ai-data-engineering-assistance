@@ -1,0 +1,11 @@
+radar_cron: "{{RADAR_CRON}}"
+stack_manifest:
+  transform: "dbt (adapter version from lockfile)"
+  table_format: "Iceberg"
+  compute: "<serverless-spark> version"
+  bi: "<bi-tool> version"
+  ai_tools: ["Claude Code", "MCP servers in use"]
+sources: ["vendor release notes", "cloud what's new feed", "project changelogs", "security advisories"]
+radar_page: "{{RADAR_PAGE}}"
+chat_channel: "{{CHAT_CHANNEL}}"
+publish_bar: ["security_fix", "end_of_support", "fixes_open_diagnostic", "removes_cost_or_toil"]

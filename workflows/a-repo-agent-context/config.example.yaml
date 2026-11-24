@@ -1,0 +1,18 @@
+role: "data engineer"
+skills: ["ETL", "cloud data tools", "Spark", "Iceberg", "analytics engineering with dbt"]
+stack:
+  orchestrator: "<orchestrator>"
+  compute: "<serverless-spark>"
+  storage: "<object-storage>"
+  table_format: "Iceberg"
+  query_engine: "<sql-engine>"
+  bi_tool: "<bi-tool>"
+  transform_tool: "dbt"
+dirs:
+  transform: "transform"
+  jobs: "jobs"
+  iac: "infra"
+  docs: "docs"
+  tests: "tests"
+layer_names: ["raw", "silver", "gold", "marts"]
+safe_commands: ["terraform validate", "terraform fmt -check", "dbt parse", "pytest", "ruff check"]

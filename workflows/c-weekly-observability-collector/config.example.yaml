@@ -1,0 +1,20 @@
+repo: "{{REPO}}"
+iac_dir: "infra"
+default_branch: "main"
+notes_tool: "notion"            # swappable
+metrics_db: "{{METRICS_DB}}"
+cloud:
+  readonly_profile: "{{READONLY_PROFILE}}"
+  region: "{{REGION}}"
+  allowed_verbs: ["describe", "get", "list", "batch-get", "start-query-execution (SELECT on metadata tables only)"]
+schedule:
+  collector_cron: "{{COLLECTOR_CRON}}"
+budget:
+  max_jobs: 10
+  max_logs_per_job: 3
+  max_log_mb: 200
+  query_sample_minutes: 10
+pricing:
+  dpu_hour_usd: "{{DPU_HOUR_USD}}"
+  scan_gb_usd: "{{SCAN_GB_USD}}"
+role_map: "{{ROLE_MAP}}"        # BI user id -> role name

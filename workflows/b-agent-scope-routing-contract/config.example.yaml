@@ -1,0 +1,11 @@
+data_bucket: "{{DATA_BUCKET}}"
+query_workgroup: "{{QUERY_WORKGROUP}}"
+catalog_id: "{{CATALOG_ID}}"
+region: "{{REGION}}"
+scan_limit_gb: 10
+approved_databases: ["sales_mart", "product_mart"]
+timezone: "{{TIMEZONE}}"
+freshness:
+  layer1: "01:00"
+  layer2: "06:30"
+  layer3: "08:30"

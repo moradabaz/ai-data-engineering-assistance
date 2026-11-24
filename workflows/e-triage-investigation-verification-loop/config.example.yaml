@@ -1,0 +1,10 @@
+requests_db: "{{REQUESTS_DB}}"
+escalation_db: "{{ESCALATION_DB}}"
+engineer_role: "data engineer"
+stages: ["Analyzing", "Waiting requester", "Solved", "Needs engineer", "Error"]
+investigation_status: ["Requested", "Ready for verification", "Verified", "Rejected"]
+decision_values: ["Approved", "Changes requested", "Rejected"]
+fix_score_scale: [0, 100]
+run_lock_field: "Run lock"
+warehouse_access: "read-only via BI query API"
+investigation_agent: "claude-code-routine"   # swappable

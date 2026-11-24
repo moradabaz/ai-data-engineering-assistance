@@ -1,0 +1,59 @@
+# AI agent scope boundary
+# The agent must consult this file before attempting to answer any question.
+
+data_access:
+  storage_bucket: "{{DATA_BUCKET}}"
+  query_workgroup: "{{QUERY_WORKGROUP}}"
+  query_engine: "{{QUERY_ENGINE}}"
+  catalog_id: "{{CATALOG_ID}}"
+  region: "{{REGION}}"
+  scan_limit_per_query: "{{SCAN_LIMIT_GB}} GB"   # enforced by the workgroup
+  approved_databases:
+    - sales_mart
+    - product_mart
+  not_approved:
+    - legacy_db      # being decommissioned
+    - raw_db         # unprocessed
+
+can_answer:
+  - intent: revenue_monthly
+    examples:
+      - "What was revenue in {{MONTH}}?"
+      - "Revenue by country"
+    data_as_of: "T-1"
+    available_by: "{{READY_TIME}} {{TIMEZONE}}"
+  - intent: churn_rate
+    examples:
+      - "What is the churn rate for {{MONTH}}?"
+    data_as_of: "T-1"
+    available_by: "{{READY_TIME}} {{TIMEZONE}}"
+    caveat: "Older months are reconciled weekly and may change slightly."
+
+cannot_answer:
+  - category: individual_records
+    description: "Contact-level or message-level content is not in the warehouse."
+    redirect: "Ask the engineering team for operational database access."
+  - category: real_time_data
+    description: "All tables are T-1."
+    redirect: "Use the product dashboards."
+  - category: forecasts
+    description: "The warehouse is historical only."
+    redirect: "Ask finance or growth for manual projections."
+  - category: pipeline_status
+    description: "The agent cannot see whether today's pipeline ran."
+    redirect: "Check the orchestrator console."
+
+out_of_scope_response_template: |
+  I can't answer that with the data available in the warehouse.
+  Reason: {{ONE_SENTENCE_REASON}}
+  Where to go instead: {{REDIRECT}}
+
+clarify_before_querying:
+  - pattern: "today or current"
+    action: "Confirm T-1 vs real time. Always state the data_as_of date."
+  - pattern: "all accounts"
+    action: "Ask whether to include internal or partner accounts."
+  - pattern: "revenue"
+    action: "Ask which revenue type (subscription, usage, total)."
+  - pattern: "month without year"
+    action: "Resolve to YYYY-MM before querying."

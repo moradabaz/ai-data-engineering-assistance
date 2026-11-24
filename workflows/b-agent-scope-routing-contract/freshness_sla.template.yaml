@@ -1,0 +1,27 @@
+# Data freshness SLA. All times in {{TIMEZONE}}.
+# Rule for the agent: "today's data" means T-1.
+# If asked before a table is ready, say: "data is being refreshed; try again at HH:MM".
+
+pipeline_chain:
+  layer_1:
+    name: ingestion_pipeline
+    schedule: "{{LAYER1_TIME}}"
+    produces: [silver.customers, silver.payments]
+  layer_2:
+    name: marts_pipeline
+    schedule: "{{LAYER2_TIME}}"
+    sla: "must complete by {{LAYER2_SLA}}"
+    depends_on: layer_1
+    produces: [sales_mart.revenue_monthly]
+  layer_3:
+    name: transformation_run
+    schedule: "{{LAYER3_TIME}}"
+    depends_on: layer_2
+    produces: [product_mart.churned_customers_monthly]
+
+tables:
+  sales_mart.revenue_monthly_v:
+    routing_intent: revenue_monthly
+    data_as_of: T-1
+    available_by: "{{LAYER2_SLA}}"
+    agent_script: "Revenue data is current as of yesterday and is available from {{LAYER2_SLA}}."
