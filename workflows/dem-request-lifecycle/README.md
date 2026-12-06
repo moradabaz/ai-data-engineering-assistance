@@ -23,52 +23,29 @@ The scorecard's maximum score is configurable. Any critical blocker overrides th
 
 ## Tool flow
 
-The Mermaid source is in [`workflow.mmd`](workflow.mmd). GitHub renders the diagram below; other Mermaid viewers need version 11.3 or later for image nodes. Tool logos load as SVGs from Iconify's public API, so rendering the logos requires an internet connection.
+The editable Mermaid source is in [`workflow.mmd`](workflow.mmd). This diagram uses basic Mermaid flowchart syntax and tool names as text labels, without external images or icon packs.
 
 ```mermaid
 flowchart LR
-    requester["Requester<br/>Form · DM · team mention · alert"]
+    intake["Slack: form, DM, team mention, or alert"] --> dem["DEM: classify and clarify"]
+    dem --> metabase["Metabase: read-only query"]
+    metabase --> confident{"Can DEM answer confidently?"}
 
-    slack@{ img: "https://api.iconify.design/logos/slack.svg", label: "Slack", pos: "b", h: 42, constraint: "on" }
-    dem@{ img: "https://api.iconify.design/logos/grok.svg", label: "Grok · DEM", pos: "b", h: 42, constraint: "on" }
-    metabase@{ img: "https://api.iconify.design/logos/metabase.svg", label: "Metabase", pos: "b", h: 42, constraint: "on" }
-    notion@{ img: "https://api.iconify.design/logos/notion-icon.svg", label: "Notion · Data Request", pos: "b", h: 42, constraint: "on" }
-    claude@{ img: "https://api.iconify.design/logos/anthropic-icon.svg", label: "Claude Code", pos: "b", h: 42, constraint: "on" }
-    github@{ img: "https://api.iconify.design/logos/github-icon.svg", label: "GitHub · pull request", pos: "b", h: 42, constraint: "on" }
-    aws@{ img: "https://api.iconify.design/logos/aws.svg", label: "AWS · production", pos: "b", h: 42, constraint: "on" }
+    confident -->|Yes| answer["Reply in the Slack conversation; no Data Request"]
+    confident -->|No: more work needed| notion["Create a Data Request in Notion: New"]
 
-    answer["Reply in chat<br/>No Data Request"]
-    verify["DEM verifies findings<br/>and records omissions"]
-    score{"Agreed scorecard<br/>≤ configured threshold<br/>No critical blocker?"}
-    engineer["Human engineer<br/>Decision and approval"]
-    followup["DEM tells requester<br/>when the fix should take effect"]
-    resolved{"Resolved next day?"}
-    close["Close the Data Request"]
+    notion --> claude["Claude Code: incident investigation or feasibility review"]
+    claude --> verify["DEM verifies findings and records omissions"]
+    verify --> score{"Within the score limit and no critical blocker?"}
 
-    requester -->|request + context| slack
-    slack -->|all intake paths| dem
-    dem -->|check data| metabase
-    metabase -->|clear answer| answer
-    answer --> slack
-    metabase -->|missing data · discrepancy · change| notion
-    notion -->|incident or feasibility review| claude
-    claude -->|completion trigger + findings| verify
-    verify -->|compare evidence · agree| score
-    score -->|safe to implement| github
-    score -->|disagreement or blocker| engineer
-    github -->|wait for human approval| engineer
-    engineer -->|approved merge + deployment| aws
-    aws -->|successful production run| followup
-    followup --> resolved
-    resolved -->|yes| close
-    resolved -->|no · resume same request| notion
-
-    classDef tool fill:#fff,stroke:#64748b,stroke-width:1.5px,color:#111827
-    classDef human fill:#fff7ed,stroke:#c2410c,stroke-width:1.5px,color:#7c2d12
-    classDef decision fill:#eff6ff,stroke:#2563eb,stroke-width:1.5px,color:#1e3a8a
-    class slack,dem,metabase,notion,claude,github,aws tool
-    class engineer human
-    class score,resolved decision
+    score -->|Safe to implement| pr["Claude edits code, runs tests, opens a GitHub PR"]
+    score -->|Disagreement or blocker| engineer["Human engineer decides"]
+    pr -->|Wait for approval| engineer
+    engineer -->|Approved merge and deployment| aws["AWS production deployment"]
+    aws -->|Successful deployment run| followup["DEM tells requester when the fix should take effect"]
+    followup --> resolved{"Resolved on next-day check?"}
+    resolved -->|Yes| close["Close the Data Request"]
+    resolved -->|No: resume the same request| notion
 ```
 
 ## Adapt it
