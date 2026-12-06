@@ -1,0 +1,27 @@
+# Generic mappings only. Replace with approved values for your environment.
+source:
+  database_type: "{{SOURCE_DATABASE_TYPE}}"
+  model_framework: "{{SOURCE_MODEL_FRAMEWORK}}"
+  source_repository: "{{SOURCE_REPOSITORY}}"
+  connection_label: "{{SOURCE_CONNECTION_LABEL}}"
+  read_access: "read-only"
+
+destination:
+  object_storage: "{{OBJECT_STORAGE}}"
+  lakehouse_engine: "{{LAKEHOUSE_ENGINE}}"
+  target_layer: "{{TARGET_LAYER}}"
+  transform_tool: "{{TRANSFORM_TOOL}}"
+  orchestrator: "{{ORCHESTRATOR}}"
+
+limits:
+  source_query_limit: "{{SOURCE_QUERY_LIMIT}}"
+  volume_bands: "{{VOLUME_BANDS_AND_LIMITS}}"
+  privacy_policy: "{{PRIVACY_POLICY}}"
+
+workflow:
+  skill_mode: "plan-only"
+  implementation_session: "{{CODING_AGENT}}"
+  approval_gate: "{{IMPLEMENTATION_APPROVAL_RULE}}"
+  branch_and_pull_request_allowed_after_gate: true
+  merge_allowed: false
+  production_deploy_allowed: false

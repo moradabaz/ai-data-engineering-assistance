@@ -13,7 +13,8 @@ You are the coding agent assigned by DEM. Use the `{{DATA_ISSUE_ROUTINE}}` path 
 3. Check whether an existing asset already answers the request.
 4. Record the evidence, confidence, risks, effort and score in the shared scorecard. Distinguish facts from hypotheses. Do not claim a live value unless it was queried and include its source and freshness.
 5. Identify every applicable critical blocker. Stop and mark it clearly if implementation cannot proceed safely.
-6. Publish the investigation to the Data Request and notify DEM that verification can begin. Do not start implementation before DEM has independently checked the claims and both agents have agreed on the scorecard.
+6. When available, ask the external LLM Council for additional perspectives on the sanitized findings and proposed plan. Record useful points and dissent as advisory input; the Council does not set the score or clear blockers.
+7. Publish the investigation, scorecard, proposed plan and Council perspective to the Data Request, then notify DEM that verification can begin. Do not start implementation before DEM has independently checked the claims and both agents have agreed on the scorecard.
 
 ## Decision gate
 

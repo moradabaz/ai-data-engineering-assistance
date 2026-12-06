@@ -1,0 +1,22 @@
+# All source, repository and tool names are placeholders.
+agent: "{{CODING_AGENT}}"
+bi_query_tool: "{{BI_QUERY_TOOL}}"
+metric_guide: "{{METRIC_GUIDE}}"
+incident_playbook: "{{INCIDENT_PLAYBOOK}}"
+code_repository: "{{CODE_REPOSITORY}}"
+pipeline_observability_tool: "{{PIPELINE_OBSERVABILITY_TOOL}}"
+report_destination: "{{REPORT_DESTINATION}}"
+team_chat: "{{TEAM_CHAT}}" # Example label: Slack
+
+input_schema:
+  record_references: "{{AFFECTED_RECORD_REFERENCE_FIELD}}"
+  reporting_period: "{{PERIOD_FIELD}}"
+  rule_triggered: "{{RULE_FIELD}}"
+
+access:
+  data_queries: "read-only"
+  repository: "read-only during investigation"
+  source_data_changes: false
+  code_changes: false
+  infrastructure_changes: false
+  production_actions: false

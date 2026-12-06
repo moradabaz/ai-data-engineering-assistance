@@ -1,0 +1,19 @@
+# Tool and dataset names in examples are placeholders, not real infrastructure.
+schedule:
+  cron_utc: "15 7 * * 1-5" # Weekdays at 07:15 UTC in the current example
+  timezone: "UTC"
+
+agent: "{{CODING_AGENT}}"
+bi_query_tool: "{{BI_QUERY_TOOL}}"
+churn_model: "{{CHURN_MODEL}}"
+metric_guide: "{{METRIC_GUIDE}}"
+freshness_guide: "{{FRESHNESS_GUIDE}}"
+report_destination: "{{REPORT_DESTINATION}}"
+team_chat: "{{TEAM_CHAT}}" # Example label: Slack
+follow_up_routine: "{{FOLLOW_UP_ROUTINE}}"
+
+access:
+  data_queries: "read-only"
+  write_to_source_data: false
+  write_to_infrastructure: false
+  send_detailed_personal_data_to_chat: false

@@ -1,0 +1,31 @@
+# All tools, sources and limits are configurable placeholders.
+agent: "{{CODING_AGENT}}"
+orchestrator_and_verifier: "{{DEM_AGENT}}"
+request_tracker: "{{REQUEST_TRACKER}}"
+bi_query_tool: "{{BI_QUERY_TOOL}}"
+semantic_layer: "{{SEMANTIC_LAYER}}"
+code_repository: "{{CODE_REPOSITORY}}"
+pipeline_observability_tool: "{{PIPELINE_OBSERVABILITY_TOOL}}"
+llm_council:
+  project: "https://github.com/karpathy/llm-council"
+  required_when_available: true
+  role: "advisory perspective only"
+
+score:
+  scale: [0, 100]
+  safe_implementation_maximum: 40
+  requires_agreement_with_dem: true
+  critical_blocker_stops_implementation: true
+
+access:
+  data_queries: "read-only"
+  repository_during_investigation: "read-only"
+  code_changes_in_investigation: false
+  create_branch_in_investigation: false
+  direct_production_changes: false
+  merge_or_deploy: false
+
+privacy:
+  scan_limit: "{{QUERY_SCAN_LIMIT}}"
+  allowed_domains: ["{{APPROVED_DOMAIN_1}}", "{{APPROVED_DOMAIN_2}}"]
+  public_examples_must_be_fictional: true

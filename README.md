@@ -15,6 +15,17 @@ Everything here is anonymized and portable. Company names, resource names, ident
 
 The other existing workflow folders are being reviewed and generalized. Their current contents may still describe a particular environment.
 
+## Agent profiles and custom skills
+
+| Resource | Purpose |
+|---|---|
+| [Claude agent profile](agents/claude/README.md) | Included routines, custom skills, tools, handoffs and safety boundaries for Claude |
+| [Data Incident Playbook](skills/data-incident-playbook/SKILL.md) | Reusable first checks for common data and pipeline incidents |
+| [Data Bug Deep Investigation](skills/data-bug-deep-investigation/SKILL.md) | Evidence-based root-cause analysis and scorecard preparation |
+| [Source-to-Lakehouse ETL Planning](skills/source-to-lakehouse-etl-planning/SKILL.md) | Repository-grounded plan for a new ETL from a relational source |
+
+Examples in these resources are fictional. Use the Jinja placeholders in each config to adapt them. LLM Council is an external, advisory dependency of the deep-investigation skill.
+
 ## System overview
 
 ```mermaid

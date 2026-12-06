@@ -20,6 +20,7 @@ Requests can arrive through a form, team chat or an internal alert. A chat quest
 | Orchestrator and verifier | DEM agent | Routes work, queries the BI layer, checks Claude's claims, updates the request and escalates disagreements |
 | BI query tool | Metabase | DEM's read-only, independent checks against the approved semantic layer |
 | Coding agent | Claude Code | Reads the code and data-platform context; may change repository code, run tests and open a PR when the safety gate passes |
+| Independent model perspectives | LLM Council project | Offers additional views on the investigation and proposed fix; advisory only |
 | Code hosting and CI/CD | GitHub and GitHub Actions | Stores the branch and PR; reports whether the production deployment completed successfully |
 | Data platform | `{{DATA_PLATFORM}}` | Read-only investigation context for the coding agent; no direct production changes |
 
@@ -52,7 +53,9 @@ flowchart TD
 
 ## Safety gate
 
-DEM and the coding agent review the evidence together and agree on the scorecard. A score of **40 or lower** with **no critical blocker** allows the coding agent to implement repository changes, run the relevant tests and open a PR. If the score is higher, a critical blocker applies, or the agents cannot agree, DEM escalates the evidence, points of disagreement and options to the engineer.
+DEM and the coding agent review the evidence together and agree on the scorecard. The LLM Council can add perspectives and dissent, but cannot set the score, clear a blocker or authorize code changes. A score of **40 or lower** with **no critical blocker** allows the coding agent to implement repository changes, run the relevant tests and open a PR. If the score is higher, a critical blocker applies, or DEM and Claude cannot agree, DEM escalates the evidence, points of agreement and disagreement, the Council's perspective and options to the engineer.
+
+When a feasibility assessment is also present, keep its score separate: feasibility is higher when a request is more ready to build; the fix score is lower when a change is simpler and safer. Only the agreed fix score is used for the code-write gate.
 
 The coding agent cannot merge a PR, deploy to production or make direct production or infrastructure changes. The engineer approves the merge and deployment. DEM treats a change as deployed only after the CI/CD workflow reports a successful production deployment, not just because the PR was merged.
 
