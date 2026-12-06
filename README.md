@@ -11,6 +11,7 @@ Everything here is anonymized and portable. Company names, resource names, ident
 | Workflow | What it covers |
 |---|---|
 | [Data request lifecycle with DEM](workflows/dem-request-lifecycle/) | How DEM receives requests, answers directly when it can, investigates with a coding agent, and follows approved changes through deployment and user confirmation. Includes an adaptable Jinja configuration example. |
+| [Triage, investigation and verification](workflows/e-triage-investigation-verification-loop/) | How DEM routes unresolved requests to the right coding-agent routine, independently verifies the findings, applies the agreed safety score and tracks an approved PR through deployment. |
 
 The other existing workflow folders are being reviewed and generalized. Their current contents may still describe a particular environment.
 
@@ -28,8 +29,8 @@ flowchart LR
   subgraph Agents["AI agents"]
     COL["C. Observability collector<br/>(coding agent, weekly)"]
     ANA["D. Analysis and briefing<br/>(assistant agent, weekly)"]
-    INV["E. Investigation routine<br/>(coding agent)"]
-    VER["E. Verifier / triage agent<br/>(live read-only data)"]
+    DEM["DEM: request triage and verification<br/>(assistant agent)"]
+    INV["E. Issue investigation or feasibility<br/>(coding-agent routine)"]
     PRR["F. PR reviewer<br/>(event-driven)"]
     RAD["G. Tooling radar<br/>(twice a week)"]
   end
@@ -49,17 +50,20 @@ flowchart LR
   MET --> ANA
   ANA -->|update in place| BRF
   ANA -->|urgent alert, deduplicated| REQ
-  REQ --> INV
-  INV -->|scorecard + fix score| REQ
-  WH -->|read-only checks| VER
-  REQ --> VER
-  VER -->|verdict + second score| ESC
+  REQ --> DEM
+  DEM -->|route after scheduled check| INV
+  INV -->|findings; completion trigger| DEM
+  DEM -->|read-only verification| WH
+  DEM -->|joint scorecard and progress| REQ
+  DEM -->|disagreement, score above 40, or blocker| ESC
+  INV -->|after score gate: code, tests, PR| GIT
+  GIT -->|deployment status| DEM
   ESC --> HUMAN
   GIT -->|PR opened / pushed| PRR
   PRR -->|comment-only review| GIT
   RAD -->|short brief| HUMAN
   ANA -->|chat summary| HUMAN
-  HUMAN -->|approve / reject / change| ESC
+  HUMAN -->|approve merge / deploy| GIT
 ```
 
 Context for every agent comes from versioned files: per-folder agent instructions (workflow A) and a scope and routing contract for the warehouse (workflow B). The team rules for agents that write code are in workflow H.
@@ -94,8 +98,8 @@ More: [architecture](docs/architecture.md), [guardrails](guardrails.md), [lesson
 ## Honest framing
 
 - These are automations on a real platform, not a customer-facing LLM product.
-- Agents observe, investigate and propose. They never change infrastructure, never merge and never delete.
-- Access is read-only through allowlisted read commands. A dedicated read-only role is the recommended setup.
+- Agents can modify repository code and open a PR only when workflow E's agreed score gate passes. They never change infrastructure or production directly, merge or deploy.
+- Data-platform access is read-only through allowlisted queries. A dedicated read-only role is the recommended setup.
 - Numbers are rounded and relative on purpose.
 
 ## License

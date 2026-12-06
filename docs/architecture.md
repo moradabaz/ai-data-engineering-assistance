@@ -5,8 +5,8 @@
 1. **Context.** Every agent starts from versioned context in the repository: per-folder agent instructions (workflow A) and a scope and routing contract for the warehouse (workflow B). Agents read only what the task needs.
 2. **Collect (weekly, workflow C).** A coding agent builds the in-scope inventory from the IaC repository on the default branch, then reads the cloud APIs with allowlisted read commands (describe, get, list, SQL SELECT on metadata tables). It writes one aggregate row per resource and week to a metrics database in the notes tool. Raw logs, SQL text and row data never leave the run.
 3. **Analyse (weekly, workflow D).** An assistant agent reads the new rows, compares each resource with its own baseline, updates diagnostics, updates a single briefing page in place and opens a deduplicated ticket for every urgent alert. It sends me a short chat summary, and an alert if the collector wrote nothing.
-4. **Investigate and verify (workflow E).** A ticket (from a colleague or from step 3) is triaged by an agent. A coding-agent routine writes an investigation scorecard from code and docs. A second agent with live read-only data checks each claim, gives its own score and escalates to me with a plan and alternatives.
-5. **Decide (human).** I approve, request changes or reject. Only after approval does anyone (me, or a coding agent through workflow H) change code or infrastructure.
+4. **Investigate and verify (workflow E).** DEM answers directly in chat when its approved BI checks are conclusive; otherwise it creates or updates a Data Request. DEM's scheduled tracker check routes errors and discrepancies to one coding-agent routine and other requests to a feasibility routine. When the coding agent finishes, a completion trigger notifies DEM. DEM independently checks claims through read-only BI queries, adds missed context and agrees the scorecard with the coding agent. Agreement at 40 or lower with no critical blocker allows the coding agent to change repository code, run tests and open a PR. A higher score, a critical blocker or disagreement is escalated to the engineer.
+5. **Approve and deploy (human).** The engineer decides whether to merge and deploy. DEM periodically checks CI/CD and treats a change as deployed only after a successful production run; it then updates the requester and follows up.
 6. **Review (event-driven, workflow F).** When I open or update a PR, a reviewer agent leaves a signed, comment-only review.
 7. **Look ahead (workflow G).** A radar checks tool releases against the current stack and open diagnostics and writes a brief only when something matters.
 
@@ -19,7 +19,7 @@
 | Analysis | Baselines, anomalies, severity, draft recommendations | What counts as urgent, priorities |
 | Investigation | Root cause hypotheses, options, effort, fix score | Whether the evidence is enough |
 | Verification | Live read-only checks, agree / disagree per claim | Accept, reject or ask for more |
-| Change | Drafts plans, and code only through the PR process | Approval, merge, deploy, cost, definitions |
+| Change | Implements repository code after the agreed score gate, runs tests and opens a PR | Merge, deploy, production changes, cost and metric definitions |
 | Review | Comments on PRs | What to change in my PR |
 
 ## Autonomy ladder
@@ -27,14 +27,14 @@
 | Level | Name | Allowed | Examples here |
 |---|---|---|---|
 | 0 | Observe | Read, aggregate, report | Collector, briefing, radar |
-| 1 | Propose | Write tickets, scorecards, plans, PR comments | Investigation loop, PR reviewer |
-| 2 | Act (reversible, allowlisted) | Only reversible, explicitly allowlisted actions | Updating its own notes pages and tickets |
+| 1 | Propose | Write tickets, scorecards, plans and PR comments | Investigation loop, PR reviewer |
+| 2 | Act (gated) | Repository code changes, tests and PR creation after the agreed score gate; reversible tracker updates | Investigation loop |
 
-Never autonomous at any level: IAM changes, infrastructure apply, deletions, table format or partition changes, merges and deploys.
+Never autonomous at any level: IAM changes, infrastructure apply, production data changes, deletions, table format or partition changes, merges and deploys.
 
 ## Data handling
 
-- The notes tool stores aggregates only: counts, durations, bytes, costs, ratios.
+- The observability workflow stores aggregates only (counts, durations, bytes, costs and ratios); request records hold the investigation evidence and decision needed for that request.
 - Query text is reduced in memory to a fingerprint (literals replaced, table names kept, length capped) and then discarded.
 - From pipeline execution histories only state names, event types and timestamps are read.
 - BI usage is attributed to roles, never to people.

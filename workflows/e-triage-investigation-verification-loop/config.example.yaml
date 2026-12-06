@@ -1,10 +1,45 @@
+# Map these values to the tools and fields in your environment.
+request_tracker: "{{REQUEST_TRACKER}}" # Example: Notion, Jira, Confluence
 requests_db: "{{REQUESTS_DB}}"
-escalation_db: "{{ESCALATION_DB}}"
-engineer_role: "data engineer"
-stages: ["Analyzing", "Waiting requester", "Solved", "Needs engineer", "Error"]
-investigation_status: ["Requested", "Ready for verification", "Verified", "Rejected"]
-decision_values: ["Approved", "Changes requested", "Rejected"]
-fix_score_scale: [0, 100]
-run_lock_field: "Run lock"
-warehouse_access: "read-only via BI query API"
-investigation_agent: "claude-code-routine"   # swappable
+bi_query_tool: "{{BI_QUERY_TOOL}}" # Example: Metabase
+semantic_layer: "{{SEMANTIC_LAYER}}"
+code_host: "{{CODE_HOST}}" # Example: GitHub
+ci_cd: "{{CI_CD}}" # Example: GitHub Actions
+data_platform: "{{DATA_PLATFORM}}"
+
+orchestrator_agent: "{{DEM_AGENT}}"
+coding_agent: "{{CODING_AGENT}}" # Example: Claude Code
+request_routing:
+  data_issue: "{{DATA_ISSUE_ROUTINE}}" # Errors and discrepancies
+  other_requests: "{{DATA_REQUEST_FEASIBILITY_ROUTINE}}"
+
+triggers:
+  request_detection: "periodic-check" # Current example: every 30 minutes on workdays
+  poll_interval: "{{POLL_INTERVAL}}"
+  schedule_timezone: "{{TIMEZONE}}"
+  investigation: "launched-by-orchestrator-after-routing"
+  coding_agent_completion: "{{COMPLETION_TRIGGER}}" # Notifies orchestrator to verify
+  deployment_status: "periodic-check-after-merge-until-success"
+
+score:
+  scale: [0, 100]
+  safe_implementation_maximum: 40
+  requires_agent_agreement: true
+  critical_blocker_stops_implementation: true
+
+access:
+  semantic_layer_queries: "read-only"
+  data_platform_inspection: "read-only"
+  repository_changes: "allowed only after score gate passes"
+  run_tests: true
+  open_pull_request: true
+  merge_pull_request: false
+  deploy_to_production: false
+  direct_production_changes: false
+
+request_fields:
+  status: "{{REQUEST_STATUS_FIELD}}"
+  investigation: "{{INVESTIGATION_FIELD}}"
+  scorecard: "{{SCORECARD_FIELD}}"
+  pull_request: "{{PULL_REQUEST_FIELD}}"
+  deployment: "{{DEPLOYMENT_FIELD}}"

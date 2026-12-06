@@ -1,37 +1,72 @@
-## Investigation scorecard (automated run, {{DATE}})
+# Shared investigation scorecard
 
-**Verdict:** GO / ESCALATE
-**Fix score:** {{SCORE}} / 100 (0 = easy fix, 100 = needs a human)
-**Effort:** S / M / L ({{EFFORT_NOTE}})
-**Confidence:** hypothesis / probable / confirmed
+**Data Request:** {{REQUEST_URL}}
+
+**Request type:** {{REQUEST_TYPE}}
+
+**Updated:** {{DATE}}
+
+## Request
+
+- Ask:
+- Who needs it and why:
+- Grain and period:
+- Refresh expectation:
+- Consumers:
+- Open questions:
+
+## Investigation findings
+
+| Finding or claim | Evidence and source | Confidence (hypothesis / probable / confirmed) | Notes |
+|---|---|---|---|
+| {{FINDING}} | {{SOURCE_AND_FRESHNESS}} | {{CONFIDENCE}} | {{NOTES}} |
+
+Relevant code and documentation paths: `{{REPOSITORY_PATHS}}`
+
+## DEM verification
+
+| Claim | Verdict (Agree / Partly agree / Disagree / Cannot verify) | Read-only check and evidence | Source freshness |
+|---|---|---|---|
+| {{CLAIM}} | {{VERDICT}} | {{CHECK_AND_RESULT}} | {{FRESHNESS}} |
+
+**What the investigation missed:** {{MISSED_CONTEXT_OR_NONE}}
+
+## Joint assessment
+
+| Dimension | Weight | Assessment | Score | Evidence / rationale |
+|---|---:|---|---:|---|
+| Data availability | 25 | {{ASSESSMENT}} | {{SCORE}} | {{EVIDENCE}} |
+| Definition clarity | 20 | {{ASSESSMENT}} | {{SCORE}} | {{EVIDENCE}} |
+| Implementation effort | 25 | {{ASSESSMENT}} | {{SCORE}} | {{EVIDENCE}} |
+| Risk and reach | 15 | {{ASSESSMENT}} | {{SCORE}} | {{EVIDENCE}} |
+| Verification ease | 15 | {{ASSESSMENT}} | {{SCORE}} | {{EVIDENCE}} |
+| **Weighted total** | **100** | | **{{SCORE}}** | |
+
+**Agreed score:** {{SCORE}} / 100 (0 = straightforward and low risk; 100 = requires substantial human judgment)
+
+**Effort:** {{EFFORT}}
+
 **Biggest risk:** {{RISK}}
 
-### Request in English
-- Ask: / Who and why: / Grain: / Period: / Refresh: / Consumers: / Open questions:
+## Critical blockers
 
-### Findings
-- {{FINDING}} (`{{FILE_PATH}}`)
-
-### Score
-| Dimension | Weight | Assessment | Score | Evidence |
-|---|---|---|---|---|
-| Data availability | 25 | | | |
-| Definition clarity | 20 | | | |
-| Build effort | 25 | | | |
-| Risk and reach | 15 | | | |
-| Verification ease | 15 | | | |
-| **Total** | 100 | | | |
-
-### Blockers
-| Blocker | Applies | Why | Evidence |
-|---|---|---|---|
-| B1 Source not available | | | |
-| B2 PII or compliance approval missing | | | |
-| B3 Definition conflict or missing | | | |
-| B4 New infrastructure or unapproved cost | | | |
-| B5 Already exists | | | |
-| B6 Request too incomplete | | | |
-
-### Verdict derivation
-| Check | Result | Consequence |
+| Blocker | Applies? | Evidence and consequence |
 |---|---|---|
+| Source or required access unavailable | {{YES_NO}} | {{DETAILS}} |
+| Privacy, security or compliance approval needed | {{YES_NO}} | {{DETAILS}} |
+| Conflicting or undefined business metric | {{YES_NO}} | {{DETAILS}} |
+| Unapproved infrastructure or material cost | {{YES_NO}} | {{DETAILS}} |
+| Existing solution or duplicate request | {{YES_NO}} | {{DETAILS}} |
+| Request lacks essential information | {{YES_NO}} | {{DETAILS}} |
+| Other critical blocker | {{YES_NO}} | {{DETAILS}} |
+
+## Decision
+
+- **Agent agreement:** {{AGREE / DISAGREE}}
+- **Gate:** {{PASS only if agreed score <= 40 and no critical blocker; otherwise STOP}}
+- **Next step:** {{ANSWER / IMPLEMENT AND OPEN PR / ESCALATE}}
+- **Reason and options:** {{RATIONALE}}
+- **Engineer decision, if needed:** {{PENDING / APPROVED / CHANGES REQUESTED / REJECTED}}
+- **PR:** {{PR_URL_OR_NOT_APPLICABLE}}
+- **Deployment:** {{PENDING / SUCCESS / FAILED}} — {{CI_CD_RUN_LINK_OR_NOT_APPLICABLE}}
+- **Requester update / follow-up:** {{STATUS}}

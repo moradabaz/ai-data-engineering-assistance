@@ -3,23 +3,25 @@
 These rules apply to every workflow. They are what turn "an LLM with tools" into something I can let run every week.
 
 ## Access
-- Read-only access through allowlisted read commands (describe, get, list, SQL SELECT). A dedicated read-only role with an explicit deny on every write and delete action is the recommended setup.
+- Data-platform and production access is read-only through allowlisted read commands (describe, get, list, SQL SELECT). A dedicated read-only role with an explicit deny on every write and delete action is the recommended setup.
+- Repository write access is limited to workflow E: a coding agent may change code on a request branch only after DEM and the coding agent agree on a score of 40 or lower and no critical blocker applies.
 - One credential source per workflow. If authentication fails, the run stops and records only the error class. It never retries with other credentials.
 - Never ask for, print, store or paste keys, tokens or secrets (not in prompts, environment variables, tickets or chat).
 - SQL agents use one approved workgroup with a per-query scan limit, and an allowlist of approved databases.
 
 ## Actions
-- No infrastructure apply, no IAM changes, no schedule changes, no deletions. Static checks only (`validate`, `fmt -check`, `dbt parse`).
+- No infrastructure apply, IAM changes, schedule changes, production data changes or deletions.
+- After workflow E's score gate passes, the coding agent may make a repository change, run relevant tests and open a PR. It stops before merge and deployment. This is the only workflow currently allowed to write repository code.
 - PR reviews are comment-only: never approve, request changes, push or merge.
 - Agents never merge or deploy. A single human approver merges.
-- External messages go out only under explicit human approval.
+- DEM may answer requesters and send workflow updates as described by its configured request lifecycle. Other external messages require explicit human approval.
 
 ## Scope
 - The scope comes from the IaC on the default branch. Resources that exist in the cloud but are not declared there are ignored.
 - Agents never check out other branches or modify the working tree when reading the IaC.
 
 ## Data and privacy
-- Aggregates only in the notes tool. No raw log lines, row data, identifiers, emails or names.
+- Observability records contain aggregates only. Request records contain only the details and evidence needed to investigate and resolve that request; do not copy raw log lines, row-level personal data, credentials, or unnecessary identifiers, emails or names.
 - Query text is fingerprinted in memory, then discarded.
 - BI usage is attributed to roles, not people.
 

@@ -1,41 +1,75 @@
 # E. Triage, investigation and verification loop
 
-A multi-agent workflow I designed the data side of. The triage agent itself is a shared team agent owned by a colleague; I designed the data contract it uses (workflow B), the investigation scorecard, the verification step and the escalation and decision flow that ends with me.
+This workflow handles requests that DEM cannot answer with enough confidence from its own checks. DEM first tries the approved semantic layer and BI query tool. A request that can be answered directly stays in chat; a request that needs investigation or a change is tracked as a Data Request.
 
-## Problem
-Colleagues send data requests (a number, a CSV, a wrong number, a dashboard change). Many can be answered from existing tables, some need a code or pipeline change. One person investigating everything was a bottleneck, and a single agent's answer was not trustworthy enough to act on.
+## Trigger and initiating agent
 
-## Trigger
-A new ticket in `{{REQUESTS_DB}}` (from a form, or opened by workflow D for an urgent alert).
+- **Initiating agent:** DEM, the Data Engineering Manager agent.
+- **Request detection:** DEM periodically checks `{{REQUESTS_DB}}` for open requests without an investigation and starts the matching routine. The current example checks every 30 minutes on workdays; make the interval and timezone configurable for your setup.
+- **Investigation trigger:** DEM launches the coding-agent routine after it detects and routes an eligible request. The investigation itself is request-driven, not a recurring analysis of all data.
+- **Completion trigger:** when the coding-agent routine finishes, a webhook notifies DEM, which starts verification. The trigger exists in the current setup, although it is not visible in the routine's user-facing configuration.
+- **Deployment check:** after an engineer merges and deploys, DEM periodically checks CI/CD until production deployment succeeds.
 
-## Tools (swappable)
-- Triage agent with BI and warehouse read access (through the BI tool's query API)
-- Investigation routine running in a coding agent (Claude Code) with repo read access
-- Notes tool as the shared state (ticket properties drive the flow)
+Requests can arrive through a form, team chat or an internal alert. A chat question that DEM can verify directly with a BI query is answered in chat and does not create a Data Request. If information is missing, a discrepancy cannot be explained confidently, or a code or data change may be needed, DEM creates or updates a Data Request; its next scheduled check picks it up and routes it here.
+
+## Tools involved
+
+| Role | Current example | Purpose |
+|---|---|---|
+| Request tracker | Notion | Stores the Data Request, questions, findings, decision and PR link |
+| Orchestrator and verifier | DEM agent | Routes work, queries the BI layer, checks Claude's claims, updates the request and escalates disagreements |
+| BI query tool | Metabase | DEM's read-only, independent checks against the approved semantic layer |
+| Coding agent | Claude Code | Reads the code and data-platform context; may change repository code, run tests and open a PR when the safety gate passes |
+| Code hosting and CI/CD | GitHub and GitHub Actions | Stores the branch and PR; reports whether the production deployment completed successfully |
+| Data platform | `{{DATA_PLATFORM}}` | Read-only investigation context for the coding agent; no direct production changes |
+
+These are replaceable examples. See [`config.example.yaml`](config.example.yaml) for the values to adapt.
 
 ## Flow
-1. **Triage.** The agent maps the plain-English request kind to a request type, tries to solve it from approved tables, and asks the requester for missing information one question at a time. Stage: Analyzing, Waiting requester, Solved, Needs engineer, Error. A run-lock field prevents two runs on the same ticket.
-2. **Investigation.** If it needs more, the ticket is set to "investigation requested". The routine reads code, docs and lineage and writes a scorecard on the ticket: request restated, findings, options, a 0 to 100 fix score (0 easy, 100 needs a human), effort, confidence, blocker checks, and a verdict (GO or ESCALATE). Then sets "ready for verification".
-3. **Verification.** The triage agent runs live read-only checks and writes a claim-by-claim table (agree, partly, disagree, cannot verify, with evidence), "what the investigation missed", its own fix score and a verdict.
-4. **Escalation.** If a change is needed, it adds a row to `{{ESCALATION_DB}}` with problem, root cause, plan, alternatives and trade-offs, impact and affected users.
-5. **Decision (me).** Approved, changes requested or rejected, with notes. Executive requests are reviewed first; metric-definition changes also need a business owner's sign-off. Only then is a task created for implementation (workflow H).
 
-## Guardrails
-- Read-only everywhere until a human approves.
-- The investigation must label confidence (hypothesis, probable, confirmed) and cannot claim live numbers it did not query.
-- Every number has a source and a freshness date. Never fabricate.
-- No implementation task before approval.
+```mermaid
+flowchart TD
+  A[Request arrives] --> B[DEM checks the semantic layer and BI tool]
+  B --> C{Can DEM answer with confidence?}
+  C -->|Yes| D[Reply in chat; no Data Request]
+  C -->|No, more work needed| E[Create or update Data Request]
+  E --> F{Classify request}
+  F -->|Error or discrepancy| G[Data Issue Investigation routine]
+  F -->|Other request or new development| H[Data Request Feasibility Review routine]
+  G --> I[Coding agent investigates and records evidence]
+  H --> I
+  I --> J[Completion trigger notifies DEM]
+  J --> K[DEM checks claims with independent BI queries]
+  K --> L{Agree on score and blockers?}
+  L -->|No| M[Escalate conclusions, disagreement and options to engineer]
+  L -->|Yes; score at most 40 and no critical blocker| N[Coding agent changes code, runs tests and opens PR]
+  L -->|Score above 40 or critical blocker| M
+  N --> O[DEM updates Data Request and links PR]
+  O --> P[Engineer approves merge and production deployment]
+  P --> Q[DEM checks successful production run in CI/CD]
+  Q --> R[DEM informs requester and follows up]
+```
 
-## Verification
-Two independent scores on the same scale, plus an evidence table. Disagreement is visible, not hidden.
+## Safety gate
 
-## Real failures and fixes
-- The investigation routine had no warehouse access, so its confidence was often only "hypothesis". The verifier with live read-only data closes that gap.
-- A request for execution plans reached a routine that only investigates and scores, so no plans came back. Each routine now has one stated job.
-- Verification caught a small-file risk in a proposed partition change (files about 10x below target size) before anything changed in production.
+DEM and the coding agent review the evidence together and agree on the scorecard. A score of **40 or lower** with **no critical blocker** allows the coding agent to implement repository changes, run the relevant tests and open a PR. If the score is higher, a critical blocker applies, or the agents cannot agree, DEM escalates the evidence, points of disagreement and options to the engineer.
 
-## Impact
-Escalations reach me with root cause, options and two scores instead of a raw question. Not quantified.
+The coding agent cannot merge a PR, deploy to production or make direct production or infrastructure changes. The engineer approves the merge and deployment. DEM treats a change as deployed only after the CI/CD workflow reports a successful production deployment, not just because the PR was merged.
+
+## What goes on the Data Request
+
+- The request restated in operational terms and any questions for the requester.
+- The investigation findings, evidence and confidence level.
+- DEM's claim-by-claim verification, including anything the investigation missed.
+- The agreed score, blocker status and decision, or the disagreement and escalation options.
+- Progress updates and the PR link when implementation is allowed.
+- Deployment status and requester follow-up after the production run succeeds.
+
+Every reported number includes its source and freshness. A hypothesis is labelled as such; agents do not present unqueried estimates as measured facts.
 
 ## Files
-[`prompt-investigation.md`](prompt-investigation.md), [`prompt-verification.md`](prompt-verification.md), [`scorecard.template.md`](scorecard.template.md), [`config.example.yaml`](config.example.yaml)
+
+- [`prompt-investigation.md`](prompt-investigation.md): coding-agent investigation and conditional implementation instructions.
+- [`prompt-verification.md`](prompt-verification.md): DEM verification and decision instructions.
+- [`scorecard.template.md`](scorecard.template.md): shared evidence, score and blocker record.
+- [`config.example.yaml`](config.example.yaml): tool mappings and safety thresholds to adapt.
