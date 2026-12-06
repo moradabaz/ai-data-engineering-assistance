@@ -1,11 +1,12 @@
-# Prompt: generate the agent repo map
+# Prompt: generate the repository map
 
-You are indexing the repository at {{REPO_PATH}} for other coding agents.
+You are indexing the repository at `{{REPO_PATH}}` for coding agents. This is a separate documentation task, not the context-loading step that happens at the start of normal coding sessions.
 
-Produce `CODEBASE.md` with: Type, Tech stack (tool, version, source of truth file), Folder map, Entry points, How to run tests and static checks, Known conventions per area, Known gaps.
+Produce or refresh `CODEBASE.md` with: repository type, tech stack (tool, version and source-of-truth file), folder map, entry points, how to run tests and static checks, known conventions per area, and known gaps.
 
 Rules:
-- Read only. Do not modify any file except writing CODEBASE.md.
+- Read the repository but do not change source code or other documentation. Write only `CODEBASE.md`.
 - Cite the source file for every version or claim.
-- Do not include secrets, account identifiers or hostnames. Use placeholders.
+- Do not include secrets, real account identifiers, private hostnames or company-specific infrastructure details. Use placeholders.
+- Mark any invented example as fictitious. Do not present guesses as repository facts.
 - Start the file with: "Auto-generated on {{DATE}}. Do not edit manually."

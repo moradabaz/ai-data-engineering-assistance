@@ -1,18 +1,36 @@
-role: "data engineer"
-skills: ["ETL", "cloud data tools", "Spark", "Iceberg", "analytics engineering with dbt"]
+# Example paths and stack values are generic or fictitious.
+role: "{{ROLE}}"
+skills: ["{{SKILL_1}}", "{{SKILL_2}}", "{{SKILL_3}}"]
 stack:
-  orchestrator: "<orchestrator>"
-  compute: "<serverless-spark>"
-  storage: "<object-storage>"
-  table_format: "Iceberg"
-  query_engine: "<sql-engine>"
-  bi_tool: "<bi-tool>"
-  transform_tool: "dbt"
+  orchestrator: "{{ORCHESTRATOR}}"
+  compute: "{{COMPUTE}}"
+  storage: "{{STORAGE}}"
+  table_format: "{{TABLE_FORMAT}}"
+  query_engine: "{{QUERY_ENGINE}}"
+  bi_tool: "{{BI_TOOL}}"
+  transform_tool: "{{TRANSFORM_TOOL}}"
 dirs:
-  transform: "transform"
-  jobs: "jobs"
-  iac: "infra"
-  docs: "docs"
-  tests: "tests"
-layer_names: ["raw", "silver", "gold", "marts"]
-safe_commands: ["terraform validate", "terraform fmt -check", "dbt parse", "pytest", "ruff check"]
+  transform: "{{TRANSFORM_DIR}}"
+  jobs: "{{JOBS_DIR}}"
+  iac: "{{IAC_DIR}}"
+  docs: "{{DOCS_DIR}}"
+  tests: "{{TESTS_DIR}}"
+layer_names: ["{{LAYER_1}}", "{{LAYER_2}}", "{{LAYER_3}}"]
+
+context_loading:
+  root_file: "{{ROOT_INSTRUCTION_FILE}}" # Example: CLAUDE.md or AGENTS.md
+  area_file_pattern: "{{AREA_INSTRUCTION_PATTERN}}"
+  trigger: "start-of-coding-session"
+
+repo_map:
+  output_file: "CODEBASE.md"
+  generation_trigger: "{{MAP_GENERATION_TRIGGER}}" # Example: manual refresh or repository command
+  generation_command: "{{MAP_GENERATION_COMMAND}}"
+  writable_files: ["CODEBASE.md"]
+
+safe_commands:
+  infrastructure_validation: "{{INFRA_VALIDATION_COMMANDS}}"
+  tests: "{{TEST_COMMANDS}}"
+  static_checks: "{{STATIC_CHECK_COMMANDS}}"
+  infrastructure_apply_allowed: false
+  production_deploy_allowed: false
