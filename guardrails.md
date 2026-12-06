@@ -4,7 +4,7 @@ These rules apply to every workflow. They are what turn "an LLM with tools" into
 
 ## Access
 - Data-platform and production access is read-only through allowlisted read commands (describe, get, list, SQL SELECT). A dedicated read-only role with an explicit deny on every write and delete action is the recommended setup.
-- Repository write access is limited to workflow E: a coding agent may change code on a request branch only after DEM and the coding agent agree on a score of 40 or lower and no critical blocker applies.
+- Repository write access is limited to workflow E: a coding agent may change code on a request branch only after the Data Engineering Manager (DEM) and the coding agent agree on a score of 40 or lower and no critical blocker applies.
 - One credential source per workflow. If authentication fails, the run stops and records only the error class. It never retries with other credentials.
 - Never ask for, print, store or paste keys, tokens or secrets (not in prompts, environment variables, tickets or chat).
 - SQL agents use one approved workgroup with a per-query scan limit, and an allowlist of approved databases.
@@ -14,7 +14,7 @@ These rules apply to every workflow. They are what turn "an LLM with tools" into
 - After workflow E's score gate passes, the coding agent may make a repository change, run relevant tests and open a PR. It stops before merge and deployment. This is the only workflow currently allowed to write repository code.
 - PR reviews are comment-only: never approve, request changes, push or merge.
 - Agents never merge or deploy. A single human approver merges.
-- DEM may answer requesters and send workflow updates as described by its configured request lifecycle. Other external messages require explicit human approval.
+- The Data Engineering Manager (DEM) may answer requesters and send workflow updates as described by its configured request lifecycle. Other external messages require explicit human approval.
 
 ## Scope
 - The scope comes from the IaC on the default branch. Resources that exist in the cloud but are not declared there are ignored.

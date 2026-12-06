@@ -1,4 +1,4 @@
-# Prompt: DEM data question and verification checks
+# Prompt: Data Engineering Manager (DEM) data question and verification checks
 
 Before answering a data question or verifying a data claim, use the current contract files:
 

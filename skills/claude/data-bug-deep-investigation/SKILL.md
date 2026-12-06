@@ -7,6 +7,8 @@ description: Investigate an unclear or multi-layer data discrepancy using source
 
 Use this skill when a data symptom crosses multiple transformation layers, when the first explanation does not fit the evidence, or when consumer impact must be understood before recommending a change.
 
+In this skill, DEM means Data Engineering Manager (DEM).
+
 This skill is investigation-only. It produces evidence and a proposed plan; it does not edit code, create a branch, repair data, run jobs, merge or deploy. A separate coding session may be started only after DEM independently checks the claims and both agree on the plan and the safety gate passes.
 
 ## Investigation

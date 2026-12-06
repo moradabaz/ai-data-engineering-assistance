@@ -37,9 +37,9 @@ Supporting change or run: {{SOURCE_OR_NOT_FOUND}}
 - Dissent or limitations: {{DISSENT_OR_NONE}}
 - This input is advisory and does not set the score or gate.
 
-## DEM verification and joint decision
+## Data Engineering Manager (DEM) verification and joint decision
 
-- Claims DEM verified: {{AGREEMENTS}}
+- Claims the Data Engineering Manager (DEM) verified: {{AGREEMENTS}}
 - Disagreements or missed context: {{DISAGREEMENTS}}
 - Joint fix score: {{SCORE}} / 100
 - Critical blockers: {{BLOCKERS_OR_NONE}}

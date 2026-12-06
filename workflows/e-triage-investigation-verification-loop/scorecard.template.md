@@ -23,7 +23,7 @@
 
 Relevant code and documentation paths: `{{REPOSITORY_PATHS}}`
 
-## DEM verification
+## Data Engineering Manager (DEM) verification
 
 | Claim | Verdict (Agree / Partly agree / Disagree / Cannot verify) | Read-only check and evidence | Source freshness |
 |---|---|---|---|

@@ -7,7 +7,7 @@ code_host: "{{CODE_HOST}}" # Example: GitHub
 ci_cd: "{{CI_CD}}" # Example: GitHub Actions
 data_platform: "{{DATA_PLATFORM}}"
 
-orchestrator_agent: "{{DEM_AGENT}}"
+orchestrator_agent: "{{DATA_ENGINEERING_MANAGER_AGENT}}"
 coding_agent: "{{CODING_AGENT}}" # Example: Claude Code
 request_routing:
   data_issue: "{{DATA_ISSUE_ROUTINE}}" # Errors and discrepancies

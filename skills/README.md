@@ -3,4 +3,4 @@
 Custom skills are grouped by the AI platform they were created for. Only skills written or adapted by the repository owner belong here; downloaded account and plugin skills stay out unless they are explicitly reviewed and adapted.
 
 - [`claude/`](claude/): custom skills for Claude.
-- [`grok/`](grok/): custom skills for Grok agents such as DEM and DEA.
+- [`grok/`](grok/): custom skills for Grok agents such as the Data Engineering Manager (DEM) and Data Engineering Assistant (DEA).

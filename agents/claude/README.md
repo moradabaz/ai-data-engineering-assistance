@@ -2,6 +2,8 @@
 
 This profile describes the Claude routines and custom skills included in this repository. Company-specific systems, datasets, identities and infrastructure values are represented by Jinja placeholders or clearly fictional examples.
 
+In this profile, **Data Engineering Manager (DEM)** and **Data Engineering Assistant (DEA)** are separate Grok agents; Claude is the coding agent described here.
+
 ## Role
 
 Claude investigates data issues and development requests, prepares evidence-based recommendations and, after the safety gate below passes, implements repository changes in a separate coding session. It does not merge pull requests or deploy to production.

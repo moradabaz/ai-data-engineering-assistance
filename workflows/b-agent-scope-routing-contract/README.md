@@ -1,6 +1,6 @@
 # B. Data query scope and routing contract
 
-This contract gives DEM a versioned guide for answering data questions safely: which semantic models to consider, how to resolve ambiguous requests, what each metric means and when the data is ready. It is configuration and reference material, not a separate scheduled agent.
+This contract gives the Data Engineering Manager (DEM) a versioned guide for answering data questions safely: which semantic models to consider, how to resolve ambiguous requests, what each metric means and when the data is ready. It is configuration and reference material, not a separate scheduled agent.
 
 ## Initiating agent and trigger
 

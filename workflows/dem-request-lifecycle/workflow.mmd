@@ -1,5 +1,5 @@
 flowchart LR
-    intake["Slack: form, DM, team mention, or alert"] --> dem["DEM: classify and clarify"]
+    intake["Slack: form, DM, team mention, or Data Engineering Assistant (DEA) alert"] --> dem["Data Engineering Manager (DEM): classify and clarify"]
     dem --> metabase["Metabase: read-only query"]
     metabase --> confident{"Can DEM answer confidently?"}
 

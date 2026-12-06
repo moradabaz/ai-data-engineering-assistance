@@ -1,6 +1,6 @@
 # All tools, sources and limits are configurable placeholders.
 agent: "{{CODING_AGENT}}"
-orchestrator_and_verifier: "{{DEM_AGENT}}"
+orchestrator_and_verifier: "{{DATA_ENGINEERING_MANAGER_AGENT}}"
 request_tracker: "{{REQUEST_TRACKER}}"
 bi_query_tool: "{{BI_QUERY_TOOL}}"
 semantic_layer: "{{SEMANTIC_LAYER}}"

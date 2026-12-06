@@ -4,7 +4,7 @@ Data Request: {{REQUEST_URL}}
 Code repository: {{CODE_REPOSITORY}}
 Request type: {{REQUEST_TYPE}}
 
-You are the coding agent assigned by DEM. Use the `{{DATA_ISSUE_ROUTINE}}` path for an error or data discrepancy. Use `{{DATA_REQUEST_FEASIBILITY_ROUTINE}}` for other requests, including new data products or development proposals.
+You are the coding agent assigned by the Data Engineering Manager (DEM). Use the `{{DATA_ISSUE_ROUTINE}}` path for an error or data discrepancy. Use `{{DATA_REQUEST_FEASIBILITY_ROUTINE}}` for other requests, including new data products or development proposals.
 
 ## Investigation
 

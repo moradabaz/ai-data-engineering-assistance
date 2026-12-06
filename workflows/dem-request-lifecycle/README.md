@@ -1,10 +1,10 @@
 # Data request lifecycle with DEM
 
-This workflow describes how a data engineering manager agent handles requests, from the first question through investigation and follow-up. **DEM** means Data Engineering Manager. The examples use Slack, Notion, Metabase, GitHub and AWS as replaceable tool roles; adapt them to your own services.
+This workflow describes how the **Data Engineering Manager (DEM)** handles requests, from the first question through investigation and follow-up. Alerts may come from the **Data Engineering Assistant (DEA)**. The examples use Slack, Notion, Metabase, GitHub and AWS as replaceable tool roles; adapt them to your own services.
 
 ## When it runs
 
-Requests can arrive through a form, a direct message to DEM, a mention in the team chat, or an observability alert from another assistant. Requests that need investigation or engineering work are tracked in the team's request system. A chat question that DEM can answer with confidence from the BI tool is answered in chat and does not create a request.
+Requests can arrive through a form, a direct message to the Data Engineering Manager (DEM), a mention in the team chat, or an observability alert from the Data Engineering Assistant (DEA). Requests that need investigation or engineering work are tracked in the team's request system. A chat question that DEM can answer with confidence from the BI tool is answered in chat and does not create a request.
 
 ## Workflow
 
@@ -27,7 +27,7 @@ The editable Mermaid source is in [`workflow.mmd`](workflow.mmd). This diagram u
 
 ```mermaid
 flowchart LR
-    intake["Slack: form, DM, team mention, or alert"] --> dem["DEM: classify and clarify"]
+    intake["Slack: form, DM, team mention, or DEA alert"] --> dem["Data Engineering Manager (DEM): classify and clarify"]
     dem --> metabase["Metabase: read-only query"]
     metabase --> confident{"Can DEM answer confidently?"}
 

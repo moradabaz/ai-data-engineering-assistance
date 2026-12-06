@@ -1,6 +1,6 @@
 # E. Triage, investigation and verification loop
 
-This workflow handles requests that DEM cannot answer with enough confidence from its own checks. DEM first tries the approved semantic layer and BI query tool. A request that can be answered directly stays in chat; a request that needs investigation or a change is tracked as a Data Request.
+This workflow handles requests that the Data Engineering Manager (DEM) cannot answer with enough confidence from its own checks. DEM first tries the approved semantic layer and BI query tool. A request that can be answered directly stays in chat; a request that needs investigation or a change is tracked as a Data Request.
 
 ## Trigger and initiating agent
 
@@ -30,7 +30,7 @@ These are replaceable examples. See [`config.example.yaml`](config.example.yaml)
 
 ```mermaid
 flowchart TD
-  A[Request arrives] --> B[DEM checks the semantic layer and BI tool]
+  A[Request arrives] --> B[Data Engineering Manager (DEM) checks the semantic layer and BI tool]
   B --> C{Can DEM answer with confidence?}
   C -->|Yes| D[Reply in chat; no Data Request]
   C -->|No, more work needed| E[Create or update Data Request]

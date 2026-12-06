@@ -6,12 +6,17 @@ It has two aims: show the workflows I use, including where I make decisions, and
 
 Everything here is anonymized and portable. Company names, resource names, identifiers and figures were removed or replaced with `{{PLACEHOLDERS}}`, so each workflow can be adapted to any team with a similar stack. Impact is reported only as rounded, relative numbers.
 
+## Agent names
+
+- **Data Engineering Manager (DEM):** handles data requests and coordinates investigation and verification.
+- **Data Engineering Assistant (DEA):** supports the data engineering team through its own routines and skills.
+
 ## Current workflows
 
 | Workflow | What it covers |
 |---|---|
-| [Data request lifecycle with DEM](workflows/dem-request-lifecycle/) | How DEM receives requests, answers directly when it can, investigates with a coding agent, and follows approved changes through deployment and user confirmation. Includes an adaptable Jinja configuration example. |
-| [Triage, investigation and verification](workflows/e-triage-investigation-verification-loop/) | How DEM routes unresolved requests to the right coding-agent routine, independently verifies the findings, applies the agreed safety score and tracks an approved PR through deployment. |
+| [Data request lifecycle with the Data Engineering Manager (DEM)](workflows/dem-request-lifecycle/) | How the Data Engineering Manager (DEM) receives requests, answers directly when it can, investigates with a coding agent, and follows approved changes through deployment and user confirmation. Includes an adaptable Jinja configuration example. |
+| [Triage, investigation and verification](workflows/e-triage-investigation-verification-loop/) | How the Data Engineering Manager (DEM) routes unresolved requests to the right coding-agent routine, independently verifies the findings, applies the agreed safety score and tracks an approved PR through deployment. |
 
 The other existing workflow folders are being reviewed and generalized. Their current contents may still describe a particular environment.
 
@@ -40,7 +45,7 @@ flowchart LR
   subgraph Agents["AI agents"]
     COL["C. Observability collector<br/>(coding agent, weekly)"]
     ANA["D. Analysis and briefing<br/>(assistant agent, weekly)"]
-    DEM["DEM: request triage and verification<br/>(assistant agent)"]
+    DEM["Data Engineering Manager (DEM)<br/>request triage and verification"]
     INV["E. Issue investigation or feasibility<br/>(coding-agent routine)"]
     PRR["F. PR reviewer<br/>(event-driven)"]
     RAD["G. Tooling radar<br/>(twice a week)"]
@@ -84,7 +89,7 @@ Context for every agent comes from versioned files: per-folder agent instruction
 | # | Workflow | Trigger | Tools (swappable) | Key guardrails | Impact (rounded, relative) |
 |---|---|---|---|---|---|
 | A | [Repo agent context](workflows/a-repo-agent-context/) | Loaded by every coding session | Claude Code / Cursor / any agent that reads `AGENTS.md`-style files | Lineage first, surgical changes, never apply infra | Same conventions applied in every agent session |
-| B | [Data query scope and routing contract](workflows/b-agent-scope-routing-contract/) | DEM consults it for each data question and workflow E verification | Versioned YAML, user-context source, Metabase / semantic layer | Approved models only, read-only queries, clarify ambiguity, include freshness | DEM routes questions by intent and verified role/team context without exposing internal names |
+| B | [Data query scope and routing contract](workflows/b-agent-scope-routing-contract/) | Data Engineering Manager (DEM) consults it for each data question and workflow E verification | Versioned YAML, user-context source, Metabase / semantic layer | Approved models only, read-only queries, clarify ambiguity, include freshness | DEM routes questions by intent and verified role/team context without exposing internal names |
 | C | [Weekly observability collector](workflows/c-weekly-observability-collector/) | Weekly schedule | Claude Code, cloud CLI, notes tool via MCP | Read-only allowlisted commands, aggregates only, scope from IaC | Weekly baseline over 2,000+ job runs |
 | D | [Weekly analysis and briefing](workflows/d-weekly-analysis-and-briefing/) | Weekly, after C | Assistant agent, notes tool via MCP, chat | One page updated in place, deduplicated tickets, no-data alert | Failures on one pipeline went from 5 to 0; about 50% fewer DPU-hours on another after a schedule change it proposed and verified |
 | E | [Triage, investigation and verification loop](workflows/e-triage-investigation-verification-loop/) | New data request or urgent alert | Triage agent, coding-agent routine, notes tool | Two independent scores, human approval before any change | Caught a small-file risk before a production change |

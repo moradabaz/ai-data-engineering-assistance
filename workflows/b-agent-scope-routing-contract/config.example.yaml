@@ -1,5 +1,5 @@
 # Example values are fictional. Replace with Jinja placeholders for your setup.
-orchestrator_agent: "{{DEM_AGENT}}"
+orchestrator_agent: "{{DATA_ENGINEERING_MANAGER_AGENT}}"
 user_context_source: "{{USER_CONTEXT_SOURCE}}"
 bi_query_tool: "{{BI_QUERY_TOOL}}" # Example: Metabase
 semantic_layer: "{{SEMANTIC_LAYER}}"
