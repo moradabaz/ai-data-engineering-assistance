@@ -1,8 +1,18 @@
 # AI Data Engineering Assistance
 
-I am a data engineer who runs a cloud lakehouse (object storage, open table format, serverless Spark, a SQL query engine, dbt and a BI tool). This repository shows how I use AI agents in my daily work: not as a chat window, but as **agentic automations running weekly on a real lakehouse**, with read-only access, explicit guardrails and a human (me) making every production decision.
+This repository documents how I use AI in my day-to-day data engineering work, and provides reusable workflows, prompts and configuration templates that others can adapt to their own projects.
+
+It has two aims: show the workflows I use, including where I make decisions, and make the useful parts easy to reuse with different tools and platforms. Tool names and environment-specific values in reusable examples should be supplied through configuration rather than copied from a company environment.
 
 Everything here is anonymized and portable. Company names, resource names, identifiers and figures were removed or replaced with `{{PLACEHOLDERS}}`, so each workflow can be adapted to any team with a similar stack. Impact is reported only as rounded, relative numbers.
+
+## Current workflows
+
+| Workflow | What it covers |
+|---|---|
+| [Data request lifecycle with DEM](workflows/dem-request-lifecycle/) | How DEM receives requests, answers directly when it can, investigates with a coding agent, and follows approved changes through deployment and user confirmation. Includes an adaptable Jinja configuration example. |
+
+The other existing workflow folders are being reviewed and generalized. Their current contents may still describe a particular environment.
 
 ## System overview
 

@@ -1,0 +1,55 @@
+# Generic, illustrative configuration for the DEM request lifecycle.
+# Replace every value with settings for your own project.
+
+tools:
+  chat: "{{ tools.chat | default('slack') }}"
+  request_tracker: "{{ tools.request_tracker | default('notion') }}"
+  bi_query: "{{ tools.bi_query | default('metabase') }}"
+  code_host: "{{ tools.code_host | default('github') }}"
+  ci_cd: "{{ tools.ci_cd | default('github_actions') }}"
+  cloud_platform: "{{ tools.cloud_platform | default('aws') }}"
+  coding_agent: "{{ tools.coding_agent | default('claude_code') }}"
+
+request:
+  initial_state: "{{ request.initial_state | default('new') }}"
+  incident_routine: "{{ request.incident_routine | default('data_issue_investigation') }}"
+  feasibility_routine: "{{ request.feasibility_routine | default('data_request_feasibility_review') }}"
+  answer_directly_when_confident: true
+  create_request_when:
+    - data_missing
+    - discrepancy_unresolved
+    - code_or_model_change_needed
+    - new_development_requested
+
+autonomy:
+  max_score: "{{ autonomy.max_score | default(40) }}"
+  require_no_critical_blockers: true
+  critical_blockers:
+    - business_definition_or_published_values_change
+    - master_data_or_wide_reach_dashboard_affected
+    - shared_data_repair_backfill_or_table_rewrite
+    - shared_logic_used_by_multiple_jobs
+    - infrastructure_or_production_state_change
+    - root_cause_not_confirmed
+    - business_rule_ambiguous
+    - impact_reach_unknown
+  allowed_without_human_approval:
+    - edit_code
+    - run_tests
+    - open_pull_request
+  human_approval_required:
+    - merge_pull_request
+    - production_deployment
+    - production_data_or_infrastructure_change
+
+follow_up:
+  ask_after_successful_deployment: "{{ follow_up.ask_after_deployment | default('next_day') }}"
+  working_days_before_final_notice: "{{ follow_up.working_days_before_final_notice | default(3) }}"
+  working_days_after_final_notice: "{{ follow_up.working_days_after_final_notice | default(1) }}"
+  close_after_final_notice_without_reply: true
+
+privacy:
+  use_synthetic_examples: true
+  expose_customer_identifiers: false
+  expose_secrets_or_credentials: false
+  public_resource_names: "{{ privacy.public_resource_names | default('generic_placeholders') }}"

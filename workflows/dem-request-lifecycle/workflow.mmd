@@ -1,0 +1,43 @@
+flowchart LR
+    requester["Requester<br/>Form · DM · team mention · alert"]
+
+    slack@{ img: "https://api.iconify.design/logos/slack.svg", label: "Slack", pos: "b", h: 42, constraint: "on" }
+    dem@{ img: "https://api.iconify.design/logos/grok.svg", label: "Grok · DEM", pos: "b", h: 42, constraint: "on" }
+    metabase@{ img: "https://api.iconify.design/logos/metabase.svg", label: "Metabase", pos: "b", h: 42, constraint: "on" }
+    notion@{ img: "https://api.iconify.design/logos/notion-icon.svg", label: "Notion · Data Request", pos: "b", h: 42, constraint: "on" }
+    claude@{ img: "https://api.iconify.design/logos/anthropic-icon.svg", label: "Claude Code", pos: "b", h: 42, constraint: "on" }
+    github@{ img: "https://api.iconify.design/logos/github-icon.svg", label: "GitHub · pull request", pos: "b", h: 42, constraint: "on" }
+    aws@{ img: "https://api.iconify.design/logos/aws.svg", label: "AWS · production", pos: "b", h: 42, constraint: "on" }
+
+    answer["Reply in chat<br/>No Data Request"]
+    verify["DEM verifies findings<br/>and records omissions"]
+    score{"Agreed scorecard<br/>≤ configured threshold<br/>No critical blocker?"}
+    engineer["Human engineer<br/>Decision and approval"]
+    followup["DEM tells requester<br/>when the fix should take effect"]
+    resolved{"Resolved next day?"}
+    close["Close the Data Request"]
+
+    requester -->|request + context| slack
+    slack -->|all intake paths| dem
+    dem -->|check data| metabase
+    metabase -->|clear answer| answer
+    answer --> slack
+    metabase -->|missing data · discrepancy · change| notion
+    notion -->|incident or feasibility review| claude
+    claude -->|completion trigger + findings| verify
+    verify -->|compare evidence · agree| score
+    score -->|safe to implement| github
+    score -->|disagreement or blocker| engineer
+    github -->|wait for human approval| engineer
+    engineer -->|approved merge + deployment| aws
+    aws -->|successful production run| followup
+    followup --> resolved
+    resolved -->|yes| close
+    resolved -->|no · resume same request| notion
+
+    classDef tool fill:#fff,stroke:#64748b,stroke-width:1.5px,color:#111827
+    classDef human fill:#fff7ed,stroke:#c2410c,stroke-width:1.5px,color:#7c2d12
+    classDef decision fill:#eff6ff,stroke:#2563eb,stroke-width:1.5px,color:#1e3a8a
+    class slack,dem,metabase,notion,claude,github,aws tool
+    class engineer human
+    class score,resolved decision
