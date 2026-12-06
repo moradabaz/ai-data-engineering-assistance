@@ -1,59 +1,70 @@
 # AI agent scope boundary
+# All example names, domains, limits and values in this file are fictitious.
+# Replace them with Jinja placeholders or your own approved configuration.
 # The agent must consult this file before attempting to answer any question.
 
 data_access:
-  storage_bucket: "{{DATA_BUCKET}}"
-  query_workgroup: "{{QUERY_WORKGROUP}}"
-  query_engine: "{{QUERY_ENGINE}}"
-  catalog_id: "{{CATALOG_ID}}"
-  region: "{{REGION}}"
-  scan_limit_per_query: "{{SCAN_LIMIT_GB}} GB"   # enforced by the workgroup
-  approved_databases:
-    - sales_mart
-    - product_mart
+  bi_query_tool: "{{BI_QUERY_TOOL}}"
+  semantic_layer: "{{SEMANTIC_LAYER}}"
+  query_interface: "{{BI_QUERY_INTERFACE}}"
+  query_limit: "{{QUERY_LIMIT}}"
+  approved_semantic_models:
+    - demo_finance_mart.monthly_sales_v
+    - demo_operations_mart.delivery_volume_v
   not_approved:
-    - legacy_db      # being decommissioned
-    - raw_db         # unprocessed
+    - demo_legacy_mart # fictitious legacy example
+    - demo_raw_layer # fictitious unprocessed example
+
+# These profiles are invented examples. They help select a relevant explanation
+# or intent; they do not grant access. The BI service enforces permissions.
+requester_context:
+  source: "{{USER_CONTEXT_SOURCE}}"
+  routing_only: true
+  fields: [role, team]
+  examples:
+    - role: finance_analyst
+      team: planning_pod
+      relevant_intents: [monthly_sales]
+    - role: operations_analyst
+      team: fulfillment_pod
+      relevant_intents: [delivery_volume]
 
 can_answer:
-  - intent: revenue_monthly
+  - intent: monthly_sales
     examples:
-      - "What was revenue in {{MONTH}}?"
-      - "Revenue by country"
-    data_as_of: "T-1"
+      - "What were monthly sales in {{MONTH}}?"
+      - "Show sales by region"
+    data_as_of: "{{DATA_AS_OF_RULE}}"
     available_by: "{{READY_TIME}} {{TIMEZONE}}"
-  - intent: churn_rate
+  - intent: delivery_volume
     examples:
-      - "What is the churn rate for {{MONTH}}?"
-    data_as_of: "T-1"
+      - "How many deliveries were completed in {{MONTH}}?"
+    data_as_of: "{{DATA_AS_OF_RULE}}"
     available_by: "{{READY_TIME}} {{TIMEZONE}}"
-    caveat: "Older months are reconciled weekly and may change slightly."
+    caveat: "{{FICTIONAL_CAVEAT}}"
 
 cannot_answer:
   - category: individual_records
-    description: "Contact-level or message-level content is not in the warehouse."
-    redirect: "Ask the engineering team for operational database access."
+    description: "This example semantic layer contains aggregate data only."
+    redirect: "{{APPROVED_REDIRECT_FOR_INDIVIDUAL_RECORDS}}"
   - category: real_time_data
-    description: "All tables are T-1."
-    redirect: "Use the product dashboards."
+    description: "The example models are refreshed on a scheduled cadence."
+    redirect: "{{APPROVED_REDIRECT_FOR_REAL_TIME_DATA}}"
   - category: forecasts
-    description: "The warehouse is historical only."
-    redirect: "Ask finance or growth for manual projections."
-  - category: pipeline_status
-    description: "The agent cannot see whether today's pipeline ran."
-    redirect: "Check the orchestrator console."
+    description: "The example models contain historical results only."
+    redirect: "{{APPROVED_REDIRECT_FOR_FORECASTS}}"
 
 out_of_scope_response_template: |
-  I can't answer that with the data available in the warehouse.
+  I can't answer that with the data available in the approved semantic layer.
   Reason: {{ONE_SENTENCE_REASON}}
-  Where to go instead: {{REDIRECT}}
+  Where to go instead: {{GENERIC_REDIRECT}}
 
 clarify_before_querying:
   - pattern: "today or current"
-    action: "Confirm T-1 vs real time. Always state the data_as_of date."
-  - pattern: "all accounts"
-    action: "Ask whether to include internal or partner accounts."
-  - pattern: "revenue"
-    action: "Ask which revenue type (subscription, usage, total)."
+    action: "Clarify whether the requester means the latest available date or real-time data. State the data_as_of date."
+  - pattern: "all customers or accounts"
+    action: "Clarify which fictional or business-defined segments to include."
+  - pattern: "sales"
+    action: "Clarify which approved sales definition applies if more than one route matches."
   - pattern: "month without year"
     action: "Resolve to YYYY-MM before querying."

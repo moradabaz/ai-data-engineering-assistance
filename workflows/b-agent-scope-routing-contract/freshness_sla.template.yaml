@@ -1,27 +1,34 @@
+# All pipeline names, datasets and example schedules in this file are fictitious.
+# Replace them with Jinja placeholders or your own approved configuration.
 # Data freshness SLA. All times in {{TIMEZONE}}.
-# Rule for the agent: "today's data" means T-1.
-# If asked before a table is ready, say: "data is being refreshed; try again at HH:MM".
+# In these examples, "latest" means the most recent completed business day.
 
 pipeline_chain:
-  layer_1:
-    name: ingestion_pipeline
-    schedule: "{{LAYER1_TIME}}"
-    produces: [silver.customers, silver.payments]
-  layer_2:
-    name: marts_pipeline
-    schedule: "{{LAYER2_TIME}}"
-    sla: "must complete by {{LAYER2_SLA}}"
-    depends_on: layer_1
-    produces: [sales_mart.revenue_monthly]
-  layer_3:
-    name: transformation_run
-    schedule: "{{LAYER3_TIME}}"
-    depends_on: layer_2
-    produces: [product_mart.churned_customers_monthly]
+  raw_ingestion:
+    name: demo_ingestion_job
+    schedule: "{{INGESTION_SCHEDULE}}"
+    produces: [demo_staging.store_events, demo_staging.delivery_events]
+  commerce_models:
+    name: demo_commerce_transform
+    schedule: "{{COMMERCE_MODEL_SCHEDULE}}"
+    sla: "must complete by {{COMMERCE_MODEL_READY_TIME}}"
+    depends_on: raw_ingestion
+    produces: [demo_finance_mart.monthly_sales_v]
+  operations_models:
+    name: demo_operations_transform
+    schedule: "{{OPERATIONS_MODEL_SCHEDULE}}"
+    sla: "must complete by {{OPERATIONS_MODEL_READY_TIME}}"
+    depends_on: raw_ingestion
+    produces: [demo_operations_mart.delivery_volume_v]
 
 tables:
-  sales_mart.revenue_monthly_v:
-    routing_intent: revenue_monthly
-    data_as_of: T-1
-    available_by: "{{LAYER2_SLA}}"
-    agent_script: "Revenue data is current as of yesterday and is available from {{LAYER2_SLA}}."
+  demo_finance_mart.monthly_sales_v:
+    routing_intent: monthly_sales
+    data_as_of: "{{DATA_AS_OF_RULE}}"
+    available_by: "{{COMMERCE_MODEL_READY_TIME}}"
+    agent_script: "Sales data is current through {{DATA_AS_OF_DATE}} and expected by {{COMMERCE_MODEL_READY_TIME}}."
+  demo_operations_mart.delivery_volume_v:
+    routing_intent: delivery_volume
+    data_as_of: "{{DATA_AS_OF_RULE}}"
+    available_by: "{{OPERATIONS_MODEL_READY_TIME}}"
+    agent_script: "Delivery data is current through {{DATA_AS_OF_DATE}} and expected by {{OPERATIONS_MODEL_READY_TIME}}."

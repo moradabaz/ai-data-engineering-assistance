@@ -1,57 +1,77 @@
-# Routing guide: maps business questions to the right table.
-# All fake names below are examples.
+# Routing guide: maps business questions to the right semantic model.
+# All names, roles, teams, metrics, tables, columns and query examples below are fictitious.
+# Replace them with Jinja placeholders or your own approved configuration.
+
+requester_context:
+  source: "{{USER_CONTEXT_SOURCE}}"
+  use: "routing hints only; never use role or team to bypass BI permissions"
+  fictional_examples:
+    - role: finance_analyst
+      team: planning_pod
+      default_intents: [monthly_sales]
+    - role: operations_analyst
+      team: fulfillment_pod
+      default_intents: [delivery_volume]
 
 global_gotchas:
-  - "months are VARCHAR 'YYYY-MM' in most tables"
-  - "churn rows are synthetic: amount = 0, previous_amount = last real amount; filter them with WHERE NOT is_churn when summing"
-  - "'retention' has two meanings: revenue retention (money) and usage retention (activity). Do not mix them."
-  - "legacy_churn_monthly is legacy and undercounts: do not use"
+  - "The month field in these example models uses YYYY-MM text."
+  - "The example sales model contains adjustment rows; apply the documented inclusion rule before summing."
+  - "A team hint can help distinguish the question, but it does not change the BI service's access decision."
+  - "demo_legacy_mart.monthly_sales_old is a fictitious obsolete model; do not use it."
 
 master_tables:
-  revenue:
-    master: sales_mart.revenue_monthly_v
-    grain: customer_id + month + product_type
-    note: "Verified against the live catalog on {{VERIFIED_DATE}}."
+  commerce:
+    master: demo_finance_mart.monthly_sales_v
+    grain: store_id + month + sales_channel
+    note: "Fictional example, last checked on {{VERIFIED_DATE}}."
+  operations:
+    master: demo_operations_mart.delivery_volume_v
+    grain: delivery_zone + month
+    note: "Fictional example, last checked on {{VERIFIED_DATE}}."
 
 routing:
-  revenue_monthly:
-    description: "Monthly recurring revenue, movements and customer counts."
-    primary_table: sales_mart.revenue_monthly_v
-    grain: customer_id + month + product_type
-    key_columns: [month, customer_id, amount, product_type, is_churn, country_code]
+  monthly_sales:
+    description: "Fictional monthly sales totals and breakdowns."
+    role_team_hints:
+      - role: finance_analyst
+        team: planning_pod
+    primary_model: demo_finance_mart.monthly_sales_v
+    grain: store_id + month + sales_channel
+    key_columns: [month, store_id, sales_channel, net_sales]
     canonical_queries:
-      - label: "Total revenue for a month"
+      - label: "Total monthly sales"
         sql: |
-          SELECT SUM(amount) AS total_revenue
-          FROM sales_mart.revenue_monthly_v
-          WHERE month = '2026-01'
-            AND NOT is_churn;
-      - label: "Revenue and customers by country"
+          SELECT SUM(net_sales) AS total_sales
+          FROM demo_finance_mart.monthly_sales_v
+          WHERE month = '{{MONTH}}'
+            AND row_type = 'standard';
+      - label: "Sales by channel"
         sql: |
-          SELECT country_code,
-                 COUNT(DISTINCT customer_id) AS customers,
-                 SUM(amount)                 AS revenue
-          FROM sales_mart.revenue_monthly_v
-          WHERE month = '2026-01'
-            AND NOT is_churn
-          GROUP BY country_code
-          ORDER BY revenue DESC;
+          SELECT sales_channel,
+                 SUM(net_sales) AS total_sales
+          FROM demo_finance_mart.monthly_sales_v
+          WHERE month = '{{MONTH}}'
+            AND row_type = 'standard'
+          GROUP BY sales_channel
+          ORDER BY total_sales DESC;
 
-  churn_rate:
-    description: "Customer churn rate. Name the denominator in every answer."
-    primary_table: product_mart.churned_customers_monthly
-    denominator_table: sales_mart.customer_monthly
+  delivery_volume:
+    description: "Fictional completed delivery counts by zone and month."
+    role_team_hints:
+      - role: operations_analyst
+        team: fulfillment_pod
+    primary_model: demo_operations_mart.delivery_volume_v
+    grain: delivery_zone + month
+    key_columns: [month, delivery_zone, completed_deliveries]
     canonical_queries:
-      - label: "Churn rate for a month"
+      - label: "Completed deliveries by zone"
         sql: |
-          SELECT n.churned * 1.0 / NULLIF(d.active_prev, 0) AS churn_rate
-          FROM (SELECT COUNT(DISTINCT customer_id) AS churned
-                FROM product_mart.churned_customers_monthly
-                WHERE churn_month = '2026-01') n
-          CROSS JOIN (SELECT COUNT(DISTINCT customer_id) AS active_prev
-                      FROM sales_mart.customer_monthly
-                      WHERE month = '2025-12' AND is_active) d;
+          SELECT delivery_zone,
+                 SUM(completed_deliveries) AS completed_deliveries
+          FROM demo_operations_mart.delivery_volume_v
+          WHERE month = '{{MONTH}}'
+          GROUP BY delivery_zone
+          ORDER BY completed_deliveries DESC;
 
-cross_table_join_keys:
-  - "revenue.customer_id = customer_monthly.customer_id"
-  - "revenue.month = customer_monthly.month"
+cross_model_join_keys:
+  - "monthly_sales.store_id = delivery_volume.store_id only when the request needs a store-level comparison"

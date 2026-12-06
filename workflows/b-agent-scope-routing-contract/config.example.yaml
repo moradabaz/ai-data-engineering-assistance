@@ -1,11 +1,35 @@
-data_bucket: "{{DATA_BUCKET}}"
-query_workgroup: "{{QUERY_WORKGROUP}}"
-catalog_id: "{{CATALOG_ID}}"
-region: "{{REGION}}"
-scan_limit_gb: 10
-approved_databases: ["sales_mart", "product_mart"]
-timezone: "{{TIMEZONE}}"
-freshness:
-  layer1: "01:00"
-  layer2: "06:30"
-  layer3: "08:30"
+# Example values are fictional. Replace with Jinja placeholders for your setup.
+orchestrator_agent: "{{DEM_AGENT}}"
+user_context_source: "{{USER_CONTEXT_SOURCE}}"
+bi_query_tool: "{{BI_QUERY_TOOL}}" # Example: Metabase
+semantic_layer: "{{SEMANTIC_LAYER}}"
+request_tracker: "{{REQUEST_TRACKER}}" # Example: Notion
+
+contract_files:
+  scope: "agent_scope.yaml"
+  routing: "agent_routing.yaml"
+  freshness: "freshness_sla.yaml"
+
+query_policy:
+  mode: "read-only"
+  allowed_interface: "{{BI_QUERY_INTERFACE}}"
+  approved_semantic_domains:
+    - "{{APPROVED_DOMAIN_1}}"
+    - "{{APPROVED_DOMAIN_2}}"
+  scan_limit: "{{SCAN_LIMIT}}"
+  row_level_personal_data: false
+
+requester_context:
+  fields:
+    - role
+    - team
+  use_for: "intent disambiguation and relevant definitions"
+  use_as_access_control: false
+
+maintenance:
+  catalog_reviewed_on: "{{CATALOG_REVIEW_DATE}}"
+  refresh_when:
+    - semantic_model_changes
+    - metric_definition_changes
+    - freshness_expectation_changes
+    - query_policy_changes
