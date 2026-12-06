@@ -20,11 +20,11 @@ The other existing workflow folders are being reviewed and generalized. Their cu
 | Resource | Purpose |
 |---|---|
 | [Claude agent profile](agents/claude/README.md) | Included routines, custom skills, tools, handoffs and safety boundaries for Claude |
-| [Data Incident Playbook](skills/data-incident-playbook/SKILL.md) | Reusable first checks for common data and pipeline incidents |
-| [Data Bug Deep Investigation](skills/data-bug-deep-investigation/SKILL.md) | Evidence-based root-cause analysis and scorecard preparation |
-| [Source-to-Lakehouse ETL Planning](skills/source-to-lakehouse-etl-planning/SKILL.md) | Repository-grounded plan for a new ETL from a relational source |
+| [Data Incident Playbook](skills/claude/data-incident-playbook/SKILL.md) | Reusable first checks for common data and pipeline incidents |
+| [Data Bug Deep Investigation](skills/claude/data-bug-deep-investigation/SKILL.md) | Evidence-based root-cause analysis and scorecard preparation |
+| [Source-to-Lakehouse ETL Planning](skills/claude/source-to-lakehouse-etl-planning/SKILL.md) | Repository-grounded plan for a new ETL from a relational source |
 
-Examples in these resources are fictional. Use the Jinja placeholders in each config to adapt them. LLM Council is an external, advisory dependency of the deep-investigation skill.
+Browse [skills by platform](skills/README.md). Examples in these resources are fictional. Use the Jinja placeholders in each config to adapt them. LLM Council is an external, advisory dependency of the deep-investigation skill.
 
 ## System overview
 

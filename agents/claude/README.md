@@ -21,9 +21,9 @@ The two Data Request routines and their coordination with DEM are documented in 
 
 | Skill | When it is useful | Result |
 |---|---|---|
-| [Data Incident Playbook](../../skills/data-incident-playbook/SKILL.md) | A reported symptom resembles a known data, pipeline or cost pattern | Focused first checks and a reusable diagnosis pattern |
-| [Data Bug Deep Investigation](../../skills/data-bug-deep-investigation/SKILL.md) | The issue crosses data layers or the first hypothesis does not explain the evidence | Root-cause report, risk assessment, fix score and proposed plan |
-| [Source-to-Lakehouse ETL Planning](../../skills/source-to-lakehouse-etl-planning/SKILL.md) | Separately invoked to plan a new relational-source ETL | A repository-grounded implementation plan; code is created in a separate session |
+| [Data Incident Playbook](../../skills/claude/data-incident-playbook/SKILL.md) | A reported symptom resembles a known data, pipeline or cost pattern | Focused first checks and a reusable diagnosis pattern |
+| [Data Bug Deep Investigation](../../skills/claude/data-bug-deep-investigation/SKILL.md) | The issue crosses data layers or the first hypothesis does not explain the evidence | Root-cause report, risk assessment, fix score and proposed plan |
+| [Source-to-Lakehouse ETL Planning](../../skills/claude/source-to-lakehouse-etl-planning/SKILL.md) | Separately invoked to plan a new relational-source ETL | A repository-grounded implementation plan; code is created in a separate session |
 
 The LLM Council is an external dependency used as an advisory perspective during deep investigations. Its views and dissent are recorded, but it does not set the score, override blockers or decide whether code may be written.
 
