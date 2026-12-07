@@ -7,3 +7,4 @@ Downloaded account and plugin skills do not belong here unless they are explicit
 ## Included skills
 
 - [Data Engineering PR Review](data-engineering-pr-review/SKILL.md): a three-level review of code structure, correctness and test coverage, plus risks informed by past fixes and operational evidence.
+- [Lakehouse Observability Analysis](lakehouse-observability-analysis/SKILL.md): read-only analysis of configured metrics and historical findings, with evidence-based recommendations.

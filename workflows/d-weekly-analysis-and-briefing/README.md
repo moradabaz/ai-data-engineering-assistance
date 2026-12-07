@@ -7,7 +7,9 @@ Raw metrics are not decisions. I needed a weekly view that says what is urgent, 
 Weekly, after the collector (`{{ANALYSIS_CRON}}`).
 
 ## Tools (swappable)
-An assistant agent with routines, notes tool through MCP, chat for the summary.
+The Data Engineering Assistant (DEA), a notes tool through MCP, and chat for the summary.
+
+The analysis applies the [Lakehouse Observability Analysis skill](../../skills/grok/lakehouse-observability-analysis/SKILL.md). The collector and this analysis routine remain separate stages.
 
 ## What it does
 1. Checks that collector rows exist for the expected week. If not, alerts me (no-data alert).
