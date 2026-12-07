@@ -14,6 +14,15 @@ Sensitive company details are anonymized. Environment-specific values use `{{PLA
 - **DEA (Data Engineering Assistant):** a Grok agent that supports its owner with work and personal routines, including technical research and data engineering assistance.
 - **Claude:** the coding agent that investigates requests and, after the agreed safety gate passes, can change code, run tests and open a pull request.
 
+
+## System overview
+
+![Overview of the current AI workflows, showing the Grok agents DEM and DEA, Claude, Slack, Metabase, Notion, Jira, GitHub and AWS](assets/ai-workflow-overview.png)
+
+*The diagram shows the current tool examples. Adapt integrations and access for your environment; the human owner retains final approval for merges and deployment.*
+
+Context for every agent comes from versioned files: shared repository instructions and DEM's data-query scope contract.
+
 ## Current workflows
 
 | Workflow | What it covers |
@@ -40,13 +49,6 @@ See the [workflow index](workflows/README.md) for all routines and shared templa
 
 Browse [skills by platform](skills/README.md). Examples in these resources are fictional. Use the Jinja placeholders in each config to adapt them. LLM Council is an external, advisory dependency of the deep-investigation skill.
 
-## System overview
-
-![Overview of the current AI workflows, showing the Grok agents DEM and DEA, Claude, Slack, Metabase, Notion, Jira, GitHub and AWS](assets/ai-workflow-overview.png)
-
-*The diagram shows the current tool examples. Adapt integrations and access for your environment; the human owner retains final approval for merges and deployment.*
-
-Context for every agent comes from versioned files: shared repository instructions and DEM's data-query scope contract.
 
 ## Workflows
 
