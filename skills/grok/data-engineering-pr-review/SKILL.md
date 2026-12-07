@@ -28,6 +28,13 @@ Check the changed code and the nearby implementation for:
 
 Do not raise style preferences as findings unless they create a concrete maintenance or correctness risk. Do not recommend extracting every repeated line or moving every constant.
 
+#### Explicit Spark, Iceberg and SQL/dbt checks
+
+- **Spark:** look for repeated transformation logic that should be shared, duplicated actions that recompute the same lineage, and actions such as `count()` used only to check whether data exists or to print a value. Flag an action when it triggers avoidable work or conflicts with repository conventions; do not treat every action as a defect.
+- **Iceberg:** look for duplicated write and table-maintenance logic, inconsistent table options or partition handling, and write paths that do not follow the repository's established idempotency and schema-evolution patterns. Check file creation and maintenance implications under N3 when the change affects writes.
+- **SQL/dbt:** prefer readable, named CTEs over nested subqueries when they express the same logic. Flag new nested subqueries for conversion to CTEs unless the repository has a documented reason to keep them. Look for repeated business logic, filters or metric definitions that should reuse an existing model or a project-approved macro.
+- Apply these checks with the repository's documented patterns and tests. Do not invent a project convention when none is documented; identify it as a recommendation or open question instead.
+
 ### N2: Correctness, edge cases and test coverage
 
 Check the changed behavior and its inputs, outputs and failure paths for:
@@ -37,6 +44,9 @@ Check the changed behavior and its inputs, outputs and failure paths for:
 - Error handling, retries, timeouts and failure propagation.
 - Tests for important new behavior and for likely regressions. Identify paths that remain uncovered when they could fail in practice.
 - Expensive or unsafe operations that are unnecessary for the result, including repeated Spark actions such as `count()` when a cheaper approach is available.
+- Spark action placement and repeated lineage evaluation, especially when an action would run once per batch, group or loop iteration.
+- Iceberg write behavior, including idempotency, schema evolution, partition assumptions and whether the change may create excessive small files.
+- dbt model grain, incremental boundaries, `ref` usage and tests for the intended business logic.
 
 Use the repository's own rules and tests as evidence. Suggest a test or a narrow fix when a finding is actionable.
 
