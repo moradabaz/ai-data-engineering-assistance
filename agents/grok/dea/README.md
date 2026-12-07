@@ -37,11 +37,10 @@ The radar distinguishes maintenance of the current stack from exploration of can
 
 ## Personal routines
 
-The following are **fictional examples** to show how the assistant can support personal tasks. They do not describe anyone's real schedule, plans or data.
+The following is a **fictional example** to show how the assistant can support a personal task. It does not describe anyone's real schedule, plans or data.
 
 | Example routine | Trigger | What DEA does | Main output |
 |---|---|---|---|
-| Interview preparation | A user-configured date or on demand | Builds a short practice plan from a fictional role description, suggests questions and runs a mock interview in chat. | Practice prompts and a checklist of topics to review. |
 | Hiring-trends research | On demand or a user-configured recurring schedule | Summarizes public hiring and role trends for a chosen field, linking to sources and separating observed signals from speculation. | A concise research brief for personal planning. |
 
 Users should configure their own schedules and sources. Do not put personal calendars, contacts, private messages or identifying details in public examples.
