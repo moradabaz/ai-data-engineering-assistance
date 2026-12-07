@@ -1,0 +1,13 @@
+# Generic sources for the PR review skill. Keep credentials outside this file.
+code_repository: "{{CODE_REPOSITORY}}"
+repository_review_instructions: "{{REPOSITORY_REVIEW_INSTRUCTIONS}}"
+historical_fixes_source: "{{HISTORICAL_FIXES_SOURCE}}"
+pr_history_source: "{{PR_HISTORY_SOURCE}}"
+observability_knowledge_base: "{{OBSERVABILITY_KNOWLEDGE_BASE}}"
+observability_topics:
+  - runtime
+  - resource_usage
+  - disk_spill
+  - data_skew
+  - repeated_scans
+  - downstream_impact

@@ -7,7 +7,9 @@ I wanted a first review pass on every one of my PRs, checked against the repo's 
 Git hosting events limited to my PRs: PR opened (full review), new commits pushed (review only what changed), replies to review comments (answer in the thread).
 
 ## Tools (swappable)
-An assistant agent with a git hosting connector, triggered by webhook events. The repo agent context (workflow A) is the review rubric.
+An assistant agent with a git hosting connector, triggered by webhook events. Workflow A supplies repository-specific conventions; the dedicated skill supplies the three-level technical review rubric.
+
+The technical review uses the [Data Engineering PR Review skill](../../skills/grok/data-engineering-pr-review/SKILL.md), which checks code structure (N1), correctness and edge cases (N2), and historical or runtime risks (N3). This workflow remains responsible for event handling and review permissions.
 
 ## Guardrails
 - Comment-only reviews. Never approve, request changes, push or merge.
