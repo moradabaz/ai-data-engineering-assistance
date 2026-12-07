@@ -64,9 +64,10 @@ flowchart LR
 
   IAC -->|scope inventory| COL
   CLOUD -->|describe/get/list, SELECT| COL
+  ANA -->|starts weekly collection| COL
   COL -->|aggregates only| MET
   MET --> ANA
-  ANA -->|update in place| BRF
+  ANA -->|briefing and charts| BRF
   ANA -->|urgent alert, deduplicated| REQ
   REQ --> DEM
   DEM -->|route after scheduled check| INV
@@ -80,6 +81,7 @@ flowchart LR
   GIT -->|PR opened / pushed| PRR
   PRR -->|comment-only review| GIT
   RAD -->|short brief| HUMAN
+  ANA -->|Monday review meeting| HUMAN
   ANA -->|chat summary| HUMAN
   HUMAN -->|approve merge / deploy| GIT
 ```
@@ -93,7 +95,7 @@ Context for every agent comes from versioned files: per-folder agent instruction
 | A | [Repo agent context](workflows/a-repo-agent-context/) | Loaded by every coding session | Claude Code / Cursor / any agent that reads `AGENTS.md`-style files | Lineage first, surgical changes, never apply infra | Same conventions applied in every agent session |
 | B | [Data query scope and routing contract](workflows/b-agent-scope-routing-contract/) | Data Engineering Manager (DEM) consults it for each data question and workflow E verification | Versioned YAML, user-context source, Metabase / semantic layer | Approved models only, read-only queries, clarify ambiguity, include freshness | DEM routes questions by intent and verified role/team context without exposing internal names |
 | C | [Weekly observability collector](workflows/c-weekly-observability-collector/) | Weekly schedule | Claude Code, cloud CLI, notes tool via MCP | Read-only allowlisted commands, aggregates only, scope from IaC | Weekly baseline over 2,000+ job runs |
-| D | [Weekly analysis and briefing](workflows/d-weekly-analysis-and-briefing/) | Weekly, after C | Assistant agent, notes tool via MCP, chat | One page updated in place, deduplicated tickets, no-data alert | Failures on one pipeline went from 5 to 0; about 50% fewer DPU-hours on another after a schedule change it proposed and verified |
+| D | [Weekly analysis and briefing](workflows/d-weekly-analysis-and-briefing/) | Weekly, after C | Data Engineering Assistant (DEA), notes tool, calendar, chat | One briefing updated in place, charts, deduplicated tickets, Monday review meeting | Failures on one pipeline went from 5 to 0; about 50% fewer DPU-hours on another after a schedule change it proposed and verified |
 | E | [Triage, investigation and verification loop](workflows/e-triage-investigation-verification-loop/) | New data request or urgent alert | Triage agent, coding-agent routine, notes tool | Two independent scores, human approval before any change | Caught a small-file risk before a production change |
 | F | [PR reviewer](workflows/f-pr-reviewer/) | PR opened, new commits, replies | Git hosting events, assistant agent | Comment-only, signed, ignores its own comments | 8+ PRs reviewed so far |
 | G | [Tooling radar](workflows/g-tooling-radar/) | Twice a week | Assistant agent, web search | Publish only if it clears the bar, suggestions only | Skips weeks with nothing relevant |
@@ -111,6 +113,7 @@ More: [architecture](docs/architecture.md), [guardrails](guardrails.md), [lesson
 | Notes tool | Notion | Confluence, Coda, a database |
 | Warehouse stack | Object storage, Iceberg, serverless Spark, Athena, dbt | Snowflake, BigQuery, Databricks, Trino |
 | IaC | Terraform | Pulumi, CDK |
+| Calendar | A calendar service | Google Calendar, Outlook Calendar |
 | Review bot | Cursor Bugbot or similar | Any PR review bot |
 
 ## Honest framing

@@ -11,3 +11,9 @@ urgency:
   verify_after_runs: 10
   verify_after_weeks: 2
 chat_channel: "{{CHAT_CHANNEL}}"
+calendar_tool: "{{CALENDAR_TOOL}}"
+weekly_review_day: "{{MEETING_DAY}}"
+weekly_review_time: "{{MEETING_TIME}}"
+weekly_review_timezone: "{{TIMEZONE}}"
+weekly_review_duration_minutes: "{{MEETING_DURATION_MINUTES}}"
+meeting_owner: "{{MEETING_OWNER}}"
