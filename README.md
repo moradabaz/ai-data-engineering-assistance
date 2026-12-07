@@ -32,6 +32,7 @@ The other existing workflow folders are being reviewed and generalized. Their cu
 | [Lakehouse Observability Analysis](skills/grok/lakehouse-observability-analysis/SKILL.md) | Evidence-based review of configured metrics, reliability and performance risks |
 | [Data Request triage](skills/grok/data-requests/SKILL.md) | Decide when DEM should answer directly, ask for context or track and route a request |
 | [Jira task management](skills/grok/jira-task-management/SKILL.md) | Manage approved engineering issues in a configurable Jira project |
+| [Agent handoff](skills/grok/agent-handoff/SKILL.md) | Delegate to another agent while preserving human approval boundaries |
 | [dbt docs before queries](skills/grok/dbt-docs-first-query/SKILL.md) | Check metric definitions and model documentation before querying |
 | [Governed metrics lookup](skills/grok/governed-metrics-lookup/SKILL.md) | Select the governed source, scope, filters, units and freshness |
 | [KPI numbers with sources](skills/grok/kpi-numbers-with-source/SKILL.md) | Return numbers with definitions and traceable sources |

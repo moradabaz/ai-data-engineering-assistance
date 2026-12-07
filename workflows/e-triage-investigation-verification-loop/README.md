@@ -26,6 +26,8 @@ Requests can arrive through a form, team chat or an internal alert. A chat quest
 
 These are replaceable examples. See [`config.example.yaml`](config.example.yaml) for the values to adapt.
 
+For messages between DEM and the coding agent, use the [Agent handoff skill](../../skills/grok/agent-handoff/SKILL.md). A coding-agent response is evidence for DEM to verify, never human approval.
+
 ## Flow
 
 ```mermaid

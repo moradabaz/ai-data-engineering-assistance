@@ -6,6 +6,7 @@ Downloaded account and plugin skills do not belong here unless they are explicit
 
 ## Included skills
 
+- [Agent handoff](agent-handoff/SKILL.md): delegate work to a connected agent and handle replies without treating them as human approval.
 - [Data Request triage](data-requests/SKILL.md): decide when to answer directly, ask for context or create and route a tracked request.
 - [Jira task management](jira-task-management/SKILL.md): manage approved engineering issues in a configured Jira project.
 - [Data Incident Playbook](data-incident-playbook/SKILL.md): evidence-first triage with nine modular diagnostic references and fictional examples.
