@@ -36,6 +36,7 @@ The other existing workflow folders are being reviewed and generalized. Their cu
 | [KPI numbers with sources](skills/grok/kpi-numbers-with-source/SKILL.md) | Return numbers with definitions and traceable sources |
 | [KPI drop or spike investigation](skills/grok/kpi-drop-or-spike-investigation/SKILL.md) | Investigate metric changes using segments, releases and tracking evidence |
 | [dbt model conventions](skills/grok/dbt-model-conventions/SKILL.md) | Follow project-specific dbt modeling and test conventions |
+| [Data Incident Playbook](skills/grok/data-incident-playbook/SKILL.md) | Triage data incidents using evidence and modular diagnostic references; examples are fictional |
 
 Browse [skills by platform](skills/README.md). Examples in these resources are fictional. Use the Jinja placeholders in each config to adapt them. LLM Council is an external, advisory dependency of the deep-investigation skill.
 
