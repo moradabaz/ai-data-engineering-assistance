@@ -30,6 +30,7 @@ The other existing workflow folders are being reviewed and generalized. Their cu
 | [Source-to-Lakehouse ETL Planning](skills/claude/source-to-lakehouse-etl-planning/SKILL.md) | Repository-grounded plan for a new ETL from a relational source |
 | [Data Engineering PR Review](skills/grok/data-engineering-pr-review/SKILL.md) | Three-level code, correctness and historical performance-risk review |
 | [Lakehouse Observability Analysis](skills/grok/lakehouse-observability-analysis/SKILL.md) | Evidence-based review of configured metrics, reliability and performance risks |
+| [Data Request triage](skills/grok/data-requests/SKILL.md) | Decide when DEM should answer directly, ask for context or track and route a request |
 
 Browse [skills by platform](skills/README.md). Examples in these resources are fictional. Use the Jinja placeholders in each config to adapt them. LLM Council is an external, advisory dependency of the deep-investigation skill.
 

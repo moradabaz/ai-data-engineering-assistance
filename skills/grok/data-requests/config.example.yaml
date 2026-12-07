@@ -1,0 +1,19 @@
+# Generic intake and triage configuration. Store credentials outside this file.
+request_tracker: "{{REQUEST_TRACKER}}"
+request_form: "{{REQUEST_FORM}}"
+team_chat: "{{TEAM_CHAT}}"
+intake_sources:
+  - form
+  - direct_message
+  - team_mention
+  - assistant_alert
+user_context_source: "{{USER_CONTEXT_SOURCE}}"
+semantic_layer: "{{SEMANTIC_LAYER}}"
+bi_query_tool: "{{BI_QUERY_TOOL}}"
+coding_agent: "{{CODING_AGENT}}"
+routines:
+  data_issue_investigation: "{{DATA_ISSUE_ROUTINE}}"
+  feasibility_review: "{{DATA_REQUEST_FEASIBILITY_ROUTINE}}"
+human_decision_owner: "{{HUMAN_DECISION_OWNER}}"
+fields: "{{REQUEST_TRACKER_FIELD_MAPPING}}"
+statuses: "{{REQUEST_TRACKER_STATUS_MAPPING}}"
