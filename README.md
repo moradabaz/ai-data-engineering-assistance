@@ -31,6 +31,11 @@ The other existing workflow folders are being reviewed and generalized. Their cu
 | [Data Engineering PR Review](skills/grok/data-engineering-pr-review/SKILL.md) | Three-level code, correctness and historical performance-risk review |
 | [Lakehouse Observability Analysis](skills/grok/lakehouse-observability-analysis/SKILL.md) | Evidence-based review of configured metrics, reliability and performance risks |
 | [Data Request triage](skills/grok/data-requests/SKILL.md) | Decide when DEM should answer directly, ask for context or track and route a request |
+| [dbt docs before queries](skills/grok/dbt-docs-first-query/SKILL.md) | Check metric definitions and model documentation before querying |
+| [Governed metrics lookup](skills/grok/governed-metrics-lookup/SKILL.md) | Select the governed source, scope, filters, units and freshness |
+| [KPI numbers with sources](skills/grok/kpi-numbers-with-source/SKILL.md) | Return numbers with definitions and traceable sources |
+| [KPI drop or spike investigation](skills/grok/kpi-drop-or-spike-investigation/SKILL.md) | Investigate metric changes using segments, releases and tracking evidence |
+| [dbt model conventions](skills/grok/dbt-model-conventions/SKILL.md) | Follow project-specific dbt modeling and test conventions |
 
 Browse [skills by platform](skills/README.md). Examples in these resources are fictional. Use the Jinja placeholders in each config to adapt them. LLM Council is an external, advisory dependency of the deep-investigation skill.
 

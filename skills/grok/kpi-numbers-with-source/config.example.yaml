@@ -1,0 +1,10 @@
+report_language: "{{REQUESTER_LANGUAGE}}"
+required_attribution:
+  - metric_definition
+  - scope
+  - period
+  - source_model_or_report
+  - filters
+  - data_through_date
+source_link_format: "{{SOURCE_LINK_FORMAT}}"
+coverage_notes: "{{COVERAGE_NOTES_POLICY}}"
