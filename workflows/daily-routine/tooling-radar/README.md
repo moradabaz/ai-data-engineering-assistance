@@ -1,4 +1,4 @@
-# G. Tool and technology radar
+# Tool and technology radar
 
 ## Problem
 Keeping up with releases across tools already in use takes time. New technologies may also be worth evaluating when they fit a real need, but most announcements are not relevant to the stack.

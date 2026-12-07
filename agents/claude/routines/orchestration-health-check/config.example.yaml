@@ -1,0 +1,33 @@
+# Read-only configuration for the orchestration health routine.
+aws:
+  profile: "{{AWS_READ_ONLY_PROFILE}}"
+  region: "{{AWS_REGION}}"
+  step_functions_scope: "{{STATE_MACHINE_ALLOWLIST}}"
+  allowed_operation_class: "read-only execution history and metadata"
+
+airflow:
+  connection: "{{AIRFLOW_READ_ONLY_CONNECTION}}"
+  environment: "{{AIRFLOW_ENVIRONMENT}}"
+  dag_scope: "{{DAG_ALLOWLIST}}"
+  status_source: "{{AIRFLOW_METADATA_OR_API_SOURCE}}"
+
+review:
+  lookback_window: "{{ORCHESTRATION_LOOKBACK_WINDOW}}"
+  expected_schedule_source: "{{DAG_AND_STATE_MACHINE_SCHEDULES}}"
+  duration_baseline_source: "{{PER_WORKFLOW_DURATION_HISTORY}}"
+  baseline_run_count: "{{BASELINE_RUN_COUNT}}"
+  slow_run_rule: "{{SLOW_RUN_RULE}}"
+  missing_run_rule: "{{MISSING_EXPECTED_RUN_RULE}}"
+  minimum_history_for_comparison: "{{MINIMUM_BASELINE_RUNS}}"
+
+output:
+  format: "structured summary"
+  destination: "{{ORCHESTRATION_HEALTH_HANDOFF}}"
+  include_raw_logs: false
+
+access:
+  airflow: "read-only"
+  aws: "read-only"
+  start_or_retry_execution: false
+  stop_or_clear_execution: false
+  modify_schedule_or_infrastructure: false

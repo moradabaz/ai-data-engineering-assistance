@@ -1,0 +1,53 @@
+# Generic configuration for DEA's daily morning briefing.
+schedule:
+  cron: "30 8 * * *" # Every day at 08:30
+  timezone: "{{TIMEZONE}}"
+
+agent: "Grok DEA"
+briefing:
+  owner: "{{BRIEFING_OWNER}}"
+  destination: "{{TEAM_CHAT}}" # Slack in this public example
+  language: "{{BRIEFING_LANGUAGE}}"
+  max_items_per_section: "{{MAX_BRIEFING_ITEMS}}"
+
+jira:
+  connector: "{{JIRA_CONNECTOR}}"
+  site: "{{JIRA_SITE}}"
+  projects: "{{JIRA_PROJECTS}}"
+  in_progress_status: "{{JIRA_IN_PROGRESS_STATUS}}"
+  done_status: "{{JIRA_DONE_STATUS}}"
+  done_window: "previous_calendar_day"
+  done_window_timezone: "{{TIMEZONE}}"
+  branch_and_pr_mapping: "{{JIRA_GITHUB_LINK_RULE}}"
+
+github:
+  connector: "{{GITHUB_CONNECTOR}}"
+  repositories: "{{CODE_REPOSITORIES}}"
+  read_checks:
+    - latest_branch_commit
+    - pull_request_state
+    - ci_status
+
+gmail:
+  connector: "{{GMAIL_CONNECTOR}}"
+  coworker_filter: "{{COWORKER_SENDER_FILTER}}"
+  engineering_groups: "{{ENGINEERING_EMAIL_GROUPS}}"
+  lookback_hours: "{{EMAIL_LOOKBACK_HOURS}}"
+  max_messages_to_summarize: "{{MAX_EMAILS}}"
+  exclude_bulk_mail: true
+  access: "read-only"
+
+orchestration_health:
+  routine: "{{CLAUDE_ORCHESTRATION_HEALTH_ROUTINE}}"
+  trigger_method: "{{ROUTINE_TRIGGER_METHOD}}"
+  handoff_destination: "{{ORCHESTRATION_HEALTH_HANDOFF}}"
+  lookback_window: "{{ORCHESTRATION_LOOKBACK_WINDOW}}"
+
+access:
+  jira: "read-only"
+  github: "read-only"
+  gmail: "read-only"
+  airflow_and_aws: "Claude read-only routine"
+  send_email: false
+  modify_tasks_or_branches: false
+  change_orchestration_state: false

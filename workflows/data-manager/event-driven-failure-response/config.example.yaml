@@ -1,0 +1,56 @@
+# Generic configuration for event-driven failure response.
+agent: "Grok DEM"
+
+events:
+  cloudwatch:
+    enabled: true
+    event_source: "{{AWS_CLOUDWATCH_EVENT_SOURCE}}"
+    delivery: "{{CLOUDWATCH_TO_DEM_WEBHOOK}}"
+    event_types:
+      - "{{AIRFLOW_DAG_FAILURE_EVENT}}"
+      - "{{STEP_FUNCTIONS_FAILURE_EVENT}}"
+    signature_validation: true
+  dbt_tests:
+    enabled: true
+    event_source: "{{DBT_TEST_EVENT_SOURCE}}"
+    failure_event: "{{DBT_TEST_FAILURE_EVENT}}"
+  daily_build:
+    enabled: true
+    event_source: "{{DAILY_BUILD_EVENT_SOURCE}}"
+    failure_event: "{{DAILY_BUILD_FAILURE_EVENT}}"
+
+deduplication:
+  enabled: "{{ENABLE_EVENT_DEDUPLICATION}}"
+  event_key: "{{FAILURE_EVENT_DEDUPLICATION_KEY}}"
+  window: "{{DUPLICATE_ALERT_WINDOW}}"
+
+investigation:
+  agent: "Claude"
+  routine: "{{CLAUDE_FAILURE_INVESTIGATION_ROUTINE}}"
+  access: "read-only"
+  evidence_scope: "{{AUTHORIZED_RUN_METADATA_AND_DIAGNOSTICS}}"
+
+data_request:
+  tracker: "{{REQUEST_TRACKER}}" # Current example: Notion
+  database: "{{DATA_REQUESTS_DATABASE}}"
+  priority_field: "{{REQUEST_PRIORITY_FIELD}}"
+  high_priority_value: "{{HIGH_PRIORITY_VALUE}}"
+  event_link_field: "{{SOURCE_EVENT_LINK_FIELD}}"
+  investigation_field: "{{INVESTIGATION_SUMMARY_FIELD}}"
+  related_request_field: "{{RELATED_REQUEST_FIELD}}"
+
+fix_gate:
+  trivial_fix_requires:
+    - "one evidence-supported proposal"
+    - "DEM and Claude agreement"
+    - "agreed implementation-risk score at most 40"
+    - "no critical blocker"
+  coding_session: "{{GATED_CLAUDE_CODING_SESSION}}"
+  engineer_review_required: true
+  agent_merge: false
+  agent_deploy: false
+
+access:
+  operational_investigation: "read-only"
+  production_changes: false
+  start_retry_stop_or_clear_runs: false

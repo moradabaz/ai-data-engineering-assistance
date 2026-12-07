@@ -1,15 +1,15 @@
-# B. Data query scope and routing contract
+# Data query scope and routing contract
 
 This contract gives the Data Engineering Manager (DEM) a versioned guide for answering data questions safely: which semantic models to consider, how to resolve ambiguous requests, what each metric means and when the data is ready. It is configuration and reference material, not a separate scheduled agent.
 
 ## Initiating agent and trigger
 
 - **Agent:** DEM, the Data Engineering Manager agent.
-- **Trigger:** a data question arrives in chat, or DEM needs to verify an investigation as part of workflow E.
+- **Trigger:** a data question arrives in chat, or DEM needs to verify an investigation in the [triage, investigation and verification workflow](../triage-investigation-verification/README.md).
 - **Run style:** request-driven. DEM consults the contract before selecting a model or running a query. There is no independent recurring run for this workflow.
 - **Maintenance:** update the files when approved data models, metric definitions, query limits or freshness expectations change. Record when the contract was reviewed against the current catalog and semantic layer.
 
-DEM can answer directly when its read-only checks support a confident result. If it cannot establish the answer, detects a discrepancy or a change may be needed, it records a Data Request and follows workflow E. This contract does not replace the request lifecycle.
+DEM can answer directly when its read-only checks support a confident result. If it cannot establish the answer, detects a discrepancy or a change may be needed, it records a Data Request and follows the [triage, investigation and verification workflow](../triage-investigation-verification/README.md). This contract does not replace the request lifecycle.
 
 ## Tools involved
 
@@ -39,7 +39,7 @@ The role and team examples below are invented solely to demonstrate the format. 
 2. DEM uses the connected profile source for verified role/team context when it helps disambiguate the question. If the context is missing or the request remains ambiguous, it asks one concise clarification before querying.
 3. DEM chooses an approved semantic model, applies the canonical definition and checks freshness.
 4. DEM runs the smallest suitable read-only query through the BI tool and answers with the value, definition, source and data-as-of date.
-5. If it cannot verify the result confidently, it records or updates a Data Request and uses workflow E.
+5. If it cannot verify the result confidently, it records or updates a Data Request and uses the [triage, investigation and verification workflow](../triage-investigation-verification/README.md).
 
 ## Guardrails
 

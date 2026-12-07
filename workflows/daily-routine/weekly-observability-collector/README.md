@@ -1,4 +1,4 @@
-# C. Weekly observability collection and analysis
+# Weekly observability collection and analysis
 
 ## Why this workflow exists
 
@@ -6,7 +6,7 @@ Manually inspecting cloud logs and query history takes time, so infrastructure i
 
 ## Trigger and owner
 
-The Data Engineering Assistant (DEA) starts Claude's collector once a week using the configured schedule (`{{COLLECTOR_CRON}}`). Claude performs the evidence collection and analysis before DEA's organization and briefing stage in [workflow D](../d-weekly-analysis-and-briefing/README.md).
+The Data Engineering Assistant (DEA) starts Claude's collector once a week using the configured schedule (`{{COLLECTOR_CRON}}`). Claude performs the evidence collection and analysis before DEA's organization and briefing stage in the [weekly observability briefing](../weekly-observability-briefing/README.md).
 
 ## Flow
 
@@ -20,7 +20,7 @@ flowchart TD
     F --> G[Analyze anomalies, skew, spill and possible over-provisioning]
     G --> H[Assess whether to act, watch or take no action]
     H --> I[Write weekly aggregates and findings to the Notion metrics database]
-    I --> J[DEA receives the completed dataset for workflow D]
+    I --> J[DEA receives the completed dataset for the weekly briefing]
     C --> X[Unavailable or incomplete source]
     X --> Y[Mark that area Not measured and record the limitation]
     Y --> I
@@ -59,7 +59,7 @@ Label each claim as **Measured**, **Inferred**, **Hypothesis** or **Not measured
 
 ## Lesson learned
 
-Parsing a very large event log inside the agent took over 20 minutes. A deterministic extractor now writes small per-run summaries for the agent to analyze. See [lessons learned](../../lessons-learned.md).
+Parsing a very large event log inside the agent took over 20 minutes. A deterministic extractor now writes small per-run summaries for the agent to analyze. See [lessons learned](../../../lessons-learned.md).
 
 ## Files
 

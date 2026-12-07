@@ -1,4 +1,4 @@
-# A. Repository context for coding agents
+# Repository context for coding agents
 
 This workflow gives a coding agent durable, repository-specific guidance so each session follows the same architecture, naming and safety rules. The context is stored with the code and can be adapted to different agent tools.
 
@@ -33,7 +33,7 @@ Render or copy the root and area templates to the instruction filenames supporte
 
 ## How it fits with the investigation workflow
 
-When workflow E's safety gate allows implementation, the coding agent uses these instructions while making the branch change, running tests and opening a PR. These instructions do not grant permission to change infrastructure or production, merge or deploy.
+When DEM's investigation workflow allows implementation, the coding agent uses these instructions while making the branch change, running tests and opening a PR. These instructions do not grant permission to change infrastructure or production, merge or deploy.
 
 ## Guardrails
 

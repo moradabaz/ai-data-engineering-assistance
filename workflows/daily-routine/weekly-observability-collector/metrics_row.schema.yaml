@@ -12,5 +12,5 @@ gb_scanned: float
 estimated_cost_usd: float # computed, method stated
 growth_pct: float
 evidence_level: enum[Measured, Inferred, Hypothesis, Not measured]
-analyzed: bool            # set by workflow D
+analyzed: bool            # set by the weekly briefing stage
 notes: string             # aggregates only

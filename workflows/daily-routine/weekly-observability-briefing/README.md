@@ -1,4 +1,4 @@
-# D. Weekly observability briefing and team review
+# Weekly observability briefing and team review
 
 ## Why this workflow exists
 
@@ -6,7 +6,7 @@ The purpose is to save time otherwise spent manually reading logs, databases and
 
 ## Trigger and audience
 
-DEA runs this stage weekly after Claude finishes [workflow C](../c-weekly-observability-collector/README.md). Every Monday at **11:00**, DEA notifies the owner to start the infrastructure call and review. The review is available to the whole Engineering team. Keep timezone and calendar details configurable.
+DEA runs this stage weekly after Claude finishes the [weekly observability collector](../weekly-observability-collector/README.md). Every Monday at **11:00**, DEA notifies the owner to start the infrastructure call and review. The review is available to the whole Engineering team. Keep timezone and calendar details configurable.
 
 ## End-to-end flow
 
@@ -64,4 +64,4 @@ The meeting is a shared review of infrastructure health and costs, not an automa
 
 ## Files
 
-[`prompt.md`](prompt.md), [`briefing.template.md`](briefing.template.md), and [`config.example.yaml`](config.example.yaml). DEA applies the [Lakehouse Observability Analysis skill](../../skills/grok/lakehouse-observability-analysis/SKILL.md).
+[`prompt.md`](prompt.md), [`briefing.template.md`](briefing.template.md), and [`config.example.yaml`](config.example.yaml). DEA applies the [Lakehouse Observability Analysis skill](../../../skills/grok/data-eng-assistant/lakehouse-observability-analysis/SKILL.md).

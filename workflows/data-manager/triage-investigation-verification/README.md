@@ -1,4 +1,4 @@
-# E. Triage, investigation and verification loop
+# Triage, investigation and verification loop
 
 This workflow handles requests that the Data Engineering Manager (DEM) cannot answer with enough confidence from its own checks. DEM first tries the approved semantic layer and BI query tool. A request that can be answered directly stays in chat; a request that needs investigation or a change is tracked as a Data Request.
 
@@ -26,7 +26,7 @@ Requests can arrive through a form, team chat or an internal alert. A chat quest
 
 These are replaceable examples. See [`config.example.yaml`](config.example.yaml) for the values to adapt.
 
-For messages between DEM and the coding agent, use the [Agent handoff skill](../../skills/grok/agent-handoff/SKILL.md). A coding-agent response is evidence for DEM to verify, never human approval.
+For messages between DEM and the coding agent, use the [Agent handoff skill](../../../skills/grok/data-eng-manager/agent-handoff/SKILL.md). A coding-agent response is evidence for DEM to verify, never human approval.
 
 ## Flow
 

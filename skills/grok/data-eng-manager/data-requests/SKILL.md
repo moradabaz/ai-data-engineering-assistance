@@ -12,7 +12,7 @@ description: >-
 
 DEM handles data-request intake and triage. Requests may arrive through a form, a direct message, a team-chat mention or an alert from the Data Engineering Assistant (DEA). Use the configured tracker and tool references; never copy company-specific identifiers into this skill.
 
-This skill covers intake and routing. The [Data Request lifecycle](../../../workflows/dem-request-lifecycle/README.md) covers investigation, verification, implementation handoff, deployment confirmation and closure. The [triage and verification workflow](../../../workflows/e-triage-investigation-verification-loop/README.md) covers the collaboration with the coding agent.
+This skill covers intake and routing. The [Data Request lifecycle](../../../../workflows/data-manager/data-request-lifecycle/README.md) covers investigation, verification, implementation handoff, deployment confirmation and closure. The [triage and verification workflow](../../../../workflows/data-manager/triage-investigation-verification/README.md) covers the collaboration with the coding agent.
 
 ## Decide whether to create a Data Request
 

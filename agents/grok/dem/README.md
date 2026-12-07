@@ -20,6 +20,10 @@ DEM and the coding agent discuss a shared scorecard. Code changes are permitted 
 
 The human engineer has the final say. DEM can coordinate progress and update the Data Request, but neither DEM nor the coding agent can merge or deploy. A PR merge counts as deployed only after the configured CI/CD system reports a successful production deployment. DEM then tells the requester when the change should take effect and follows up the next day. If there is no response after the configured three working days, DEM sends a final notice; after one further working day without a response, it closes the request and notifies the requester. If the requester reports that the issue remains, DEM resumes the same request and informs the engineer.
 
+## Event-driven failures
+
+DEM also receives failure notifications from the configured CloudWatch webhook and build/test event sources. The current examples include failed Airflow DAGs, AWS Step Functions executions, dbt tests and the daily build. DEM starts Claude's read-only failure investigation and creates a high-priority Data Request so the incident, evidence and follow-up are tracked. If the evidence supports one small, low-risk fix, the request can proceed to the existing agreement and score gate; Claude's coding session may then open a PR for engineer review. If the investigation finds several plausible fixes or needs a broader decision, DEM records the options and evidence in the Data Request and routes it through normal triage. Neither path permits an agent to merge or deploy.
+
 ## Tools and records
 
 | Role | Example in this repository | Purpose |
@@ -35,17 +39,18 @@ These are illustrative mappings. Adapt them in configuration; naming a tool does
 
 ## Custom skills and workflows
 
-- [Data Request triage](../../../skills/grok/data-requests/SKILL.md)
-- [dbt docs before queries](../../../skills/grok/dbt-docs-first-query/SKILL.md)
-- [Governed metrics lookup](../../../skills/grok/governed-metrics-lookup/SKILL.md)
-- [KPI numbers with sources](../../../skills/grok/kpi-numbers-with-source/SKILL.md)
-- [KPI drop or spike investigation](../../../skills/grok/kpi-drop-or-spike-investigation/SKILL.md)
-- [dbt model conventions](../../../skills/grok/dbt-model-conventions/SKILL.md)
-- [Data Incident Playbook](../../../skills/grok/data-incident-playbook/SKILL.md)
-- [Jira task management](../../../skills/grok/jira-task-management/SKILL.md)
-- [Agent handoff](../../../skills/grok/agent-handoff/SKILL.md)
-- [Data request lifecycle](../../../workflows/dem-request-lifecycle/README.md)
-- [Triage, investigation and verification](../../../workflows/e-triage-investigation-verification-loop/README.md)
+- [Data Request triage](../../../skills/grok/data-eng-manager/data-requests/SKILL.md)
+- [dbt docs before queries](../../../skills/grok/data-eng-manager/dbt-docs-first-query/SKILL.md)
+- [Governed metrics lookup](../../../skills/grok/data-eng-manager/governed-metrics-lookup/SKILL.md)
+- [KPI numbers with sources](../../../skills/grok/data-eng-manager/kpi-numbers-with-source/SKILL.md)
+- [KPI drop or spike investigation](../../../skills/grok/data-eng-manager/kpi-drop-or-spike-investigation/SKILL.md)
+- [dbt model conventions](../../../skills/grok/data-eng-manager/dbt-model-conventions/SKILL.md)
+- [Data Incident Playbook](../../../skills/grok/data-eng-manager/data-incident-playbook/SKILL.md)
+- [Jira task management](../../../skills/grok/data-eng-manager/jira-task-management/SKILL.md)
+- [Agent handoff](../../../skills/grok/data-eng-manager/agent-handoff/SKILL.md)
+- [Data request lifecycle](../../../workflows/data-manager/data-request-lifecycle/README.md)
+- [Triage, investigation and verification](../../../workflows/data-manager/triage-investigation-verification/README.md)
+- [Event-driven failure response](../../../workflows/data-manager/event-driven-failure-response/README.md)
 
 ## Boundaries
 

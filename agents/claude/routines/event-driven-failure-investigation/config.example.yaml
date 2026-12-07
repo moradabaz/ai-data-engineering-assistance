@@ -1,0 +1,32 @@
+# Read-only scope for investigating event-triggered failures.
+trigger:
+  initiated_by: "Grok DEM"
+  accepted_event_types:
+    - "{{AIRFLOW_DAG_FAILURE_EVENT}}"
+    - "{{STEP_FUNCTIONS_FAILURE_EVENT}}"
+    - "{{DBT_TEST_FAILURE_EVENT}}"
+    - "{{DAILY_BUILD_FAILURE_EVENT}}"
+
+sources:
+  airflow_metadata: "{{AIRFLOW_READ_ONLY_SOURCE}}"
+  step_functions_metadata: "{{STEP_FUNCTIONS_READ_ONLY_SOURCE}}"
+  dbt_test_results: "{{DBT_TEST_RESULT_SOURCE}}"
+  daily_build_results: "{{DAILY_BUILD_RESULT_SOURCE}}"
+  diagnostic_logs: "{{AUTHORIZED_BOUNDED_LOG_SOURCE}}"
+  allowed_resources: "{{RESOURCE_AND_JOB_ALLOWLIST}}"
+
+investigation:
+  lookback: "{{FAILURE_CONTEXT_LOOKBACK}}"
+  include_raw_logs: false
+  redact_sensitive_values: true
+
+output:
+  destination: "{{DEM_INVESTIGATION_HANDOFF}}"
+  format: "structured findings with evidence, confidence, options and limitations"
+
+access:
+  operational_sources: "read-only"
+  edit_code: false
+  change_infrastructure: false
+  change_production_data: false
+  start_retry_stop_clear_or_redrive: false

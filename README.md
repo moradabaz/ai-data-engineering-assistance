@@ -18,12 +18,13 @@ Sensitive company details are anonymized. Environment-specific values use `{{PLA
 
 | Workflow | What it covers |
 |---|---|
-| [Data request lifecycle with the Data Engineering Manager (DEM)](workflows/dem-request-lifecycle/) | How the Data Engineering Manager (DEM) receives requests, answers directly when it can, investigates with a coding agent, and follows approved changes through deployment and user confirmation. Includes an adaptable Jinja configuration example. |
-| [Weekly observability collection and team review](workflows/d-weekly-analysis-and-briefing/) | How Claude analyzes infrastructure telemetry, DEA organizes the findings and prepares the Monday review with the Engineering team. |
-| [Tool and technology radar](workflows/g-tooling-radar/) | How DEA checks current-stack releases and relevant candidate technologies. |
-| [Triage, investigation and verification](workflows/e-triage-investigation-verification-loop/) | How the Data Engineering Manager (DEM) routes unresolved requests to the right coding-agent routine, independently verifies the findings, applies the agreed safety score and tracks an approved PR through deployment. |
+| [DEM request and investigation flow](workflows/data-manager/) | Grok's Data Engineering Manager handles intake, direct Metabase answers, Data Requests, Claude investigation, independent verification and follow-up. |
+| [Event-driven failure response](workflows/data-manager/event-driven-failure-response/) | CloudWatch, dbt test and daily-build failure alerts reach DEM, which asks Claude to investigate and records the incident in a high-priority Data Request. |
+| [DEA daily morning briefing](workflows/daily-routine/morning-engineering-briefing/) | At 08:30 daily, DEA checks Jira, linked branches/PRs, relevant Gmail and Claude's read-only Airflow/Step Functions status report. |
+| [DEA weekly observability review](workflows/daily-routine/weekly-observability-briefing/) | Claude analyzes infrastructure telemetry; DEA organizes findings and prepares Monday's Engineering review. |
+| [DEA technology radar](workflows/daily-routine/tooling-radar/) | DEA checks current-stack releases and relevant candidate technologies. |
 
-The workflow index below includes active routines and reusable operating contracts. Each folder describes which values must be adapted before use.
+See the [workflow index](workflows/README.md) for all routines and shared templates.
 
 ## Agent profiles and custom skills
 
@@ -34,17 +35,8 @@ The workflow index below includes active routines and reusable operating contrac
 | [Data Incident Playbook](skills/claude/data-incident-playbook/SKILL.md) | Reusable first checks for common data and pipeline incidents |
 | [Data Bug Deep Investigation](skills/claude/data-bug-deep-investigation/SKILL.md) | Evidence-based root-cause analysis and scorecard preparation |
 | [Source-to-Lakehouse ETL Planning](skills/claude/source-to-lakehouse-etl-planning/SKILL.md) | Repository-grounded plan for a new ETL from a relational source |
-| [Data Engineering PR Review skill](skills/grok/data-engineering-pr-review/SKILL.md) | Reusable three-level review reference; no current workflow invokes it |
-| [Lakehouse Observability Analysis](skills/grok/lakehouse-observability-analysis/SKILL.md) | Evidence-based review of configured metrics, reliability and performance risks |
-| [Data Request triage](skills/grok/data-requests/SKILL.md) | Decide when DEM should answer directly, ask for context or track and route a request |
-| [Jira task management](skills/grok/jira-task-management/SKILL.md) | Manage approved engineering issues in a configurable Jira project |
-| [Agent handoff](skills/grok/agent-handoff/SKILL.md) | Delegate to another agent while preserving human approval boundaries |
-| [dbt docs before queries](skills/grok/dbt-docs-first-query/SKILL.md) | Check metric definitions and model documentation before querying |
-| [Governed metrics lookup](skills/grok/governed-metrics-lookup/SKILL.md) | Select the governed source, scope, filters, units and freshness |
-| [KPI numbers with sources](skills/grok/kpi-numbers-with-source/SKILL.md) | Return numbers with definitions and traceable sources |
-| [KPI drop or spike investigation](skills/grok/kpi-drop-or-spike-investigation/SKILL.md) | Investigate metric changes using segments, releases and tracking evidence |
-| [dbt model conventions](skills/grok/dbt-model-conventions/SKILL.md) | Follow project-specific dbt modeling and test conventions |
-| [Data Incident Playbook](skills/grok/data-incident-playbook/SKILL.md) | Triage data incidents using evidence and modular diagnostic references; examples are fictional |
+| [Data Engineering Manager (DEM) skills](skills/grok/data-eng-manager/README.md) | Request intake, analytics, incident triage, Jira tasks, handoffs and dbt conventions |
+| [Data Engineering Assistant (DEA) skills](skills/grok/data-eng-assistant/README.md) | Observability analysis and the reusable PR-review reference |
 
 Browse [skills by platform](skills/README.md). Examples in these resources are fictional. Use the Jinja placeholders in each config to adapt them. LLM Council is an external, advisory dependency of the deep-investigation skill.
 
@@ -54,18 +46,21 @@ Browse [skills by platform](skills/README.md). Examples in these resources are f
 
 *The diagram shows the current tool examples. Adapt integrations and access for your environment; the human owner retains final approval for merges and deployment.*
 
-Context for every agent comes from versioned files: per-folder agent instructions (workflow A) and a scope and routing contract for the warehouse (workflow B).
+Context for every agent comes from versioned files: shared repository instructions and DEM's data-query scope contract.
 
 ## Workflows
 
-| # | Workflow | Trigger | Tools (swappable) | Key guardrails | Outcome |
-|---|---|---|---|---|---|
-| A | [Repo agent context](workflows/a-repo-agent-context/) | Loaded by every coding session | Claude Code / Cursor / any agent that reads `AGENTS.md`-style files | Lineage first, surgical changes, never apply infra | Same conventions applied in every agent session |
-| B | [Data query scope and routing contract](workflows/b-agent-scope-routing-contract/) | Data Engineering Manager (DEM) consults it for each data question and workflow E verification | Versioned YAML, user-context source, Metabase / semantic layer | Approved models only, read-only queries, clarify ambiguity, include freshness | DEM routes questions by intent and verified role/team context without exposing internal names |
-| C | [Weekly observability collector](workflows/c-weekly-observability-collector/) | Weekly schedule | Claude Code, cloud CLI, notes tool via MCP | Read-only allowlisted commands, aggregates only, scope from IaC | Maintains a comparable weekly view and surfaces telemetry coverage gaps |
-| D | [Weekly analysis and briefing](workflows/d-weekly-analysis-and-briefing/) | Weekly, after C | Data Engineering Assistant (DEA), notes tool, calendar, chat | One briefing updated in place, diagnostics, charts, Monday team review | Turns findings into a prioritized team review and owner-led follow-up decisions |
-| E | [Triage, investigation and verification loop](workflows/e-triage-investigation-verification-loop/) | New data request or urgent alert | Triage agent, coding-agent routine, notes tool | Two independent scores, human approval before any change | Helps identify implementation risks for human review before a change proceeds |
-| G | [Tool and technology radar](workflows/g-tooling-radar/) | Twice a week | Data Engineering Assistant (DEA), web search | Current-stack updates and candidate technologies; suggestions only | Skips runs with nothing relevant |
+| Group | Workflow | Trigger | Lead agent and tools | Key guardrails |
+|---|---|---|---|---|
+| Shared | [Repository agent context](workflows/shared/repo-agent-context/) | Loaded at each coding session | Coding agent and repository files | Targeted, surgical changes; never apply infrastructure |
+| Data Manager | [Data-query scope contract](workflows/data-manager/data-query-scope-routing-contract/) | Each data question or investigation verification | DEM, semantic layer and Metabase | Approved models and read-only queries |
+| Data Manager | [Request lifecycle](workflows/data-manager/data-request-lifecycle/) | Form, chat, or DEA alert | DEM, Slack, Metabase, Notion, Jira and GitHub | Direct answers stay in chat; investigation work is tracked |
+| Data Manager | [Triage and verification](workflows/data-manager/triage-investigation-verification/) | An unresolved Data Request | DEM and Claude | Score at most 40, no critical blocker, agent agreement; human merges/deploys |
+| Data Manager | [Event-driven failure response](workflows/data-manager/event-driven-failure-response/) | CloudWatch webhook, dbt test failure or daily build failure | DEM, Claude and the Data Request tracker | Read-only diagnosis; trivial fixes still require the agreed score gate and engineer review; multiple options follow normal triage |
+| Daily routine | [Morning engineering briefing](workflows/daily-routine/morning-engineering-briefing/) | Daily at 08:30 | DEA; Jira, GitHub, Gmail; Claude checks Airflow and Step Functions | Read-only; missing sources are reported, not treated as healthy |
+| Daily routine | [Weekly observability collection](workflows/daily-routine/weekly-observability-collector/) | Weekly | DEA triggers Claude; AWS telemetry and aggregate store | Read-only allowlist; aggregates only |
+| Daily routine | [Weekly observability briefing](workflows/daily-routine/weekly-observability-briefing/) | Weekly after collection; Monday team review | DEA, notes tool, calendar and chat | No automatic Data Requests; owner decides follow-up |
+| Daily routine | [Technology radar](workflows/daily-routine/tooling-radar/) | Twice a week | DEA and web research | Sourced suggestions only; no automatic adoption |
 
 More: [architecture](docs/architecture.md), [guardrails](guardrails.md), [lessons learned](lessons-learned.md).
 
@@ -78,6 +73,8 @@ More: [architecture](docs/architecture.md), [guardrails](guardrails.md), [lesson
 | Agent-tool protocol | MCP (notes tool, git hosting) | Native APIs |
 | Notes tool | Notion | Confluence, Coda, a database |
 | Task and issue tracker | Jira | Linear, GitHub Issues |
+| Email | Gmail (read-only in the morning briefing) | Outlook, another approved mail connector |
+| Orchestration monitoring | Airflow and AWS Step Functions through Claude's read-only routine | Other orchestrators and workflow engines |
 | Warehouse stack | Object storage, Iceberg, serverless Spark, Athena, dbt | Snowflake, BigQuery, Databricks, Trino |
 | IaC | Terraform | Pulumi, CDK |
 | Calendar | A calendar service | Google Calendar, Outlook Calendar |
@@ -85,7 +82,7 @@ More: [architecture](docs/architecture.md), [guardrails](guardrails.md), [lesson
 ## Honest framing
 
 - These are automations on a real platform, not a customer-facing LLM product.
-- Agents can modify repository code and open a PR only when workflow E's agreed score gate passes. They never change infrastructure or production directly, merge or deploy.
+- Claude can modify repository code and open a PR only when DEM and Claude agree on the scorecard, the score is at most 40 and no critical blocker applies. Agents never change infrastructure or production directly, merge or deploy.
 - Data-platform access is read-only through allowlisted queries. A dedicated read-only role is the recommended setup.
 - Examples are fictional; operational counts, costs and savings are not published.
 
