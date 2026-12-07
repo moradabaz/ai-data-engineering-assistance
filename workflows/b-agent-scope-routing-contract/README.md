@@ -23,6 +23,8 @@ DEM can answer directly when its read-only checks support a confident result. If
 
 Replace the example tools through [`config.example.yaml`](config.example.yaml). Access permissions must still be enforced by the BI service and its credentials; a role or team label in a prompt is context, not an access-control mechanism.
 
+Before use, render or copy the three `*.template.yaml` files to the contract filenames configured in `contract_files`. Replace the fictional examples and Jinja variables with approved definitions. The templates do not connect the BI tool or grant data access.
+
 ## The contract files
 
 1. **Scope** (`agent_scope.template.yaml`): approved semantic domains, out-of-scope topics, data limits, clarification rules and safe redirect text.

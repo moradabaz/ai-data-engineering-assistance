@@ -27,6 +27,10 @@ This workflow gives a coding agent durable, repository-specific guidance so each
 
 The paths and stack names in examples are generic or fictitious. Replace environment-specific values with Jinja placeholders or your own documented conventions before reuse.
 
+## Adaptation
+
+Render or copy the root and area templates to the instruction filenames supported by the selected coding agent. Set `context_loading.root_file` and `area_file_pattern` to those generated files. The template does not install an agent connector or grant repository permissions.
+
 ## How it fits with the investigation workflow
 
 When workflow E's safety gate allows implementation, the coding agent uses these instructions while making the branch change, running tests and opening a PR. These instructions do not grant permission to change infrastructure or production, merge or deploy.
