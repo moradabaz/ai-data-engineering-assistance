@@ -25,6 +25,7 @@ The other existing workflow folders are being reviewed and generalized. Their cu
 | Resource | Purpose |
 |---|---|
 | [Claude agent profile](agents/claude/README.md) | Included routines, custom skills, tools, handoffs and safety boundaries for Claude |
+| [Grok agent profiles](agents/grok/README.md) | Separate profiles for the Data Engineering Manager (DEM) and Data Engineering Assistant (DEA) |
 | [Data Incident Playbook](skills/claude/data-incident-playbook/SKILL.md) | Reusable first checks for common data and pipeline incidents |
 | [Data Bug Deep Investigation](skills/claude/data-bug-deep-investigation/SKILL.md) | Evidence-based root-cause analysis and scorecard preparation |
 | [Source-to-Lakehouse ETL Planning](skills/claude/source-to-lakehouse-etl-planning/SKILL.md) | Repository-grounded plan for a new ETL from a relational source |
