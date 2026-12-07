@@ -1,6 +1,6 @@
 # One row per resource x ISO week in {{METRICS_DB}}
 resource: string          # resolved name from IaC
-type: enum[job, pipeline, query_fingerprint, stream, bucket, function, build_project, workgroup]
+type: enum[job, pipeline, query_fingerprint, stream, bucket, function, compute_instance, build_project, workgroup]
 iac_file: string
 week_start: date
 runs: int

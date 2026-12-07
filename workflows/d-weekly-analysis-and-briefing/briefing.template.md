@@ -9,9 +9,9 @@ All figures are aggregates. Evidence: Measured, Inferred, Hypothesis, Not measur
 - {{TOP_LINE_2}}
 
 ## 2. Alerts
-| Item | Severity | Evidence | Why it matters | Recommended action | Ticket |
-|---|---|---|---|---|---|
-| {{ITEM}} | Urgent / Watch / OK | {{EVIDENCE_LEVEL}} | {{WHY}} | {{ACTION}} | {{TICKET_LINK}} |
+| Item | Status | Deterministic signal | Evidence and assessment | Expected value vs effort / risk | Recommended next step | Ticket |
+|---|---|---|---|---|---|---|
+| {{ITEM}} | Urgent / Watch / OK | {{MEASURED_SIGNAL_AND_RULE}} | {{CLAUDE_AND_DEA_ASSESSMENT}} | {{VALUE_EFFORT_ASSESSMENT}} | {{ACT_WATCH_OR_NO_ACTION}} | {{TICKET_LINK}} |
 
 ## 3. KPIs
 | KPI | This week | Last week | Change |
@@ -24,7 +24,7 @@ All figures are aggregates. Evidence: Measured, Inferred, Hypothesis, Not measur
 ## 4. Charts (week over week)
 
 ## 5. Optimization backlog
-| Item | Status | Before | After | Est. saving per month (computed) |
-|---|---|---|---|---|
+| Item | Status | Before | After | Est. net saving per month (computed) | Implementation and ongoing effort |
+|---|---|---|---|---|---|
 
 ## 6. Not measured this week

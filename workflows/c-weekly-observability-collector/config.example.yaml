@@ -7,10 +7,18 @@ cloud:
   readonly_profile: "{{READONLY_PROFILE}}"
   region: "{{REGION}}"
   allowed_verbs: ["describe", "get", "list", "batch-get", "start-query-execution (SELECT on metadata tables only)"]
+inventory:
+  scope: "all_data_infrastructure_declared_in_terraform"
+  priority_service_types: ["Glue", "Athena", "Kinesis", "Lambda"]
+  bi_tool_host_resource: "{{BI_TOOL_HOST_RESOURCE}}" # EC2 instance hosting the configured BI tool
+analysis_priority:
+  rank_by: ["measured_or_estimated_cost", "resource_consumption"]
+  deep_dive_service: "Glue"
+  deep_dive_evidence: "Spark UI summaries"
 schedule:
   collector_cron: "{{COLLECTOR_CRON}}"
 budget:
-  max_jobs: 10
+  max_jobs: 10 # Example cap for deep-dive selection after ranking by cost and consumption
   max_logs_per_job: 3
   max_log_mb: 200
   query_sample_minutes: 10

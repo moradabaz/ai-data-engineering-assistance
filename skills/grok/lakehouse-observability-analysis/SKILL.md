@@ -65,7 +65,15 @@ For configured services, compare resource-specific usage, failures, duration and
 
 For orchestrated pipelines, compare execution outcomes and duration with the pipeline's own history. When a pipeline is flagged, inspect only the configured bounded number of execution histories. Separate active work from waits, retries and scheduling delays; identify the dominant state and critical path only when the evidence supports it. Treat overlapping schedules as a hypothesis until timing or concurrency evidence confirms an effect.
 
-### 5. Record findings and proposals
+### 5. Separate deterministic signals from decisions
+
+Apply the configured objective rules first, including cost, duration, compute hours and query scan volume. Record the metric, comparison window and rule that fired. Use Claude's findings together with DEA's historical and workload context to assess whether the change matters. A threshold crossing starts an assessment; it does not automatically make an item urgent or justify a task.
+
+For each candidate, compare the expected reliability or cost benefit with implementation effort, blast radius, change risk, ongoing maintenance and recurring storage or refresh costs. Recommend **act**, **watch**, or **no action**, and state what evidence would change that recommendation. For example, in a fictional scenario, a saving of €10 per month alone may not justify changing an ETL. A frequently repeated, high-scan query may justify evaluating a summary or ad hoc table if its refresh, storage, maintenance and correctness costs still leave a worthwhile net benefit.
+
+The owner makes the final decision. If the owner cannot attend the weekly review, send a direct notification only for an Urgent finding that needs attention. Keep Watch and OK findings documented for the next review; do not treat absence or silence as approval.
+
+### 6. Record findings and proposals
 
 Deduplicate findings by resource and problem category. Update the existing record's last-seen date and evidence when the same problem recurs.
 
@@ -82,10 +90,10 @@ Keep hypotheses as findings with a verification step. Do not present cosmetic or
 
 For improvements already being implemented or tested, remeasure after the configured minimum number of runs or time period. Mark the improvement verified only when the success metric meets its target; otherwise record the result and reopen or revise the finding.
 
-### 6. Report
+### 7. Report
 
 Use the configured briefing template and language. Put urgent, evidence-backed risks first; include changes since the prior review, improvement verification, open questions, source limitations and what was not measured. Keep the report concise and link findings to their evidence records. If no relevant change is found, say what was checked and confirm the data sources were available.
 
 ## Configuration
 
-Use [`config.example.yaml`](config.example.yaml) for collector output locations, resource scope, budgets, baselines, thresholds, report destinations and the weekly review meeting. Thresholds are starting points only: use project-configured values and tune them after collecting a stable baseline. Do not copy organization-specific resource names or seed measurements into this skill.
+Use [`config.example.yaml`](config.example.yaml) for collector output locations, resource scope, budgets, baselines, thresholds, report destinations and the weekly review meeting. Thresholds are deployment-specific parameters: configure them for the project and tune them after collecting a stable baseline. Do not copy organization-specific resource names or seed measurements into this skill.

@@ -2,18 +2,21 @@ analysis_cron: "{{ANALYSIS_CRON}}"
 timezone: "{{TIMEZONE}}"
 metrics_db: "{{METRICS_DB}}"
 briefing_page: "{{BRIEFING_PAGE}}"
-requests_db: "{{REQUESTS_DB}}"
-owner_role: "data engineer"
 summary_language: "en"
 urgency:
-  sigma_threshold: 2
-  baseline_weeks: 4
+  baseline_weeks: "{{BASELINE_WEEKS}}" # Example parameter; choose the history window for your environment
   verify_after_runs: 10
   verify_after_weeks: 2
+deterministic_signals:
+  cost: "{{COST_SIGNAL_RULE}}"
+  duration: "{{DURATION_SIGNAL_RULE}}"
+  dpu_hours: "{{DPU_HOURS_SIGNAL_RULE}}"
+  athena_scan_volume: "{{ATHENA_SCAN_SIGNAL_RULE}}"
 chat_channel: "{{CHAT_CHANNEL}}"
 calendar_tool: "{{CALENDAR_TOOL}}"
 weekly_review_day: "{{MEETING_DAY}}"
-weekly_review_time: "{{MEETING_TIME}}"
+weekly_review_time: "{{MEETING_TIME}}" # Current routine: 11:00 on Mondays
 weekly_review_timezone: "{{TIMEZONE}}"
 weekly_review_duration_minutes: "{{MEETING_DURATION_MINUTES}}"
 meeting_owner: "{{MEETING_OWNER}}"
+meeting_audience: "{{MEETING_AUDIENCE}}" # In this example, the whole Engineering team
