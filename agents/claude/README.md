@@ -12,10 +12,10 @@ Claude investigates data issues and development requests, prepares evidence-base
 
 | Routine | Trigger | Responsibility | Output |
 |---|---|---|---|
-| Daily churn anomaly monitor | Weekdays at `{{DAILY_CHECK_TIME}}` | Checks the current period for likely false churn signals using read-only evidence | Dated report and a concise status alert; starts the follow-up investigation when an anomaly is found |
-| Churn anomaly investigation | On demand, started by the daily monitor | Investigates flagged cases, traces the data path and ranks evidence-backed causes | Findings, confidence, remediation plan and a concise alert; no code or data changes |
-| Data Issue Investigation | DEM routes an unresolved error or discrepancy | Investigates the reported issue and prepares findings, a fix score and a proposed plan | Data Request update and handoff to DEM for independent verification |
-| Data Request Feasibility Review | DEM routes other requests that need investigation | Checks whether a proposed data asset or development is feasible and prepares options | Feasibility scorecard, risks and a proposed plan |
+| [Daily churn anomaly monitor](routines/daily-churn-anomaly-monitor/README.md) | Weekdays at `{{DAILY_CHECK_TIME}}` | Checks the current period for likely false churn signals using read-only evidence | Dated report and a concise status alert; starts the follow-up investigation when an anomaly is found |
+| [Churn anomaly investigation](routines/churn-anomaly-investigation/README.md) | On demand, started by the daily monitor | Investigates flagged cases, traces the data path and ranks evidence-backed causes | Findings, confidence, remediation plan and a concise alert; no code or data changes |
+| [Data Issue Investigation](../../workflows/e-triage-investigation-verification-loop/prompt-investigation.md) | DEM routes an unresolved error or discrepancy | Investigates the reported issue and prepares findings, a fix score and a proposed plan | Data Request update and handoff to DEM for independent verification |
+| [Data Request Feasibility Review](../../workflows/e-triage-investigation-verification-loop/prompt-investigation.md) | DEM routes other requests that need investigation | Checks whether a proposed data asset or development is feasible and prepares options | Feasibility scorecard, risks and a proposed plan |
 
 The two Data Request routines and their coordination with DEM are documented in [workflow E](../../workflows/e-triage-investigation-verification-loop/README.md). The feasibility score measures readiness (higher is more ready). The fix score measures implementation difficulty and risk (lower is safer). They are different scales; do not use the feasibility score as permission to write code.
 
