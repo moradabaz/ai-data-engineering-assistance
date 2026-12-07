@@ -1,5 +1,7 @@
 # AI Data Engineering Assistance
 
+![AI Data Engineering Assistance: Claude, Grok, Notion, GitHub, Jira and AWS](assets/readme-cover.png)
+
 This repository documents how I use AI in my day-to-day data engineering work, and provides reusable workflows, prompts and configuration templates that others can adapt to their own projects.
 
 It has two aims: show the workflows I use, including where I make decisions, and make the useful parts easy to reuse with different tools and platforms. Tool names and environment-specific values in reusable examples should be supplied through configuration rather than copied from a company environment.
