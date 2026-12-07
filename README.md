@@ -98,7 +98,7 @@ Context for every agent comes from versioned files: per-folder agent instruction
 | D | [Weekly analysis and briefing](workflows/d-weekly-analysis-and-briefing/) | Weekly, after C | Data Engineering Assistant (DEA), notes tool, calendar, chat | One briefing updated in place, charts, deduplicated tickets, Monday review meeting | Failures on one pipeline went from 5 to 0; about 50% fewer DPU-hours on another after a schedule change it proposed and verified |
 | E | [Triage, investigation and verification loop](workflows/e-triage-investigation-verification-loop/) | New data request or urgent alert | Triage agent, coding-agent routine, notes tool | Two independent scores, human approval before any change | Caught a small-file risk before a production change |
 | F | [PR reviewer](workflows/f-pr-reviewer/) | PR opened, new commits, replies | Git hosting events, assistant agent | Comment-only, signed, ignores its own comments | 8+ PRs reviewed so far |
-| G | [Tooling radar](workflows/g-tooling-radar/) | Twice a week | Assistant agent, web search | Publish only if it clears the bar, suggestions only | Skips weeks with nothing relevant |
+| G | [Tool and technology radar](workflows/g-tooling-radar/) | Twice a week | Data Engineering Assistant (DEA), web search | Current-stack updates and candidate technologies; suggestions only | Skips runs with nothing relevant |
 | H | [Agent team operating model](workflows/h-agent-team-operating-model/) | Every agent-written change | Coding agent, review bot, task board | Plan review, bot review clean, human review, single approver merges | Agent PRs follow one auditable path |
 
 More: [architecture](docs/architecture.md), [guardrails](guardrails.md), [lessons learned](lessons-learned.md).
