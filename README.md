@@ -31,6 +31,7 @@ The other existing workflow folders are being reviewed and generalized. Their cu
 | [Data Engineering PR Review](skills/grok/data-engineering-pr-review/SKILL.md) | Three-level code, correctness and historical performance-risk review |
 | [Lakehouse Observability Analysis](skills/grok/lakehouse-observability-analysis/SKILL.md) | Evidence-based review of configured metrics, reliability and performance risks |
 | [Data Request triage](skills/grok/data-requests/SKILL.md) | Decide when DEM should answer directly, ask for context or track and route a request |
+| [Jira task management](skills/grok/jira-task-management/SKILL.md) | Manage approved engineering issues in a configurable Jira project |
 | [dbt docs before queries](skills/grok/dbt-docs-first-query/SKILL.md) | Check metric definitions and model documentation before querying |
 | [Governed metrics lookup](skills/grok/governed-metrics-lookup/SKILL.md) | Select the governed source, scope, filters, units and freshness |
 | [KPI numbers with sources](skills/grok/kpi-numbers-with-source/SKILL.md) | Return numbers with definitions and traceable sources |
@@ -118,6 +119,7 @@ More: [architecture](docs/architecture.md), [guardrails](guardrails.md), [lesson
 | Assistant / scheduled agent | An agent platform with routines and MCP connectors | Any scheduler plus an LLM API |
 | Agent-tool protocol | MCP (notes tool, git hosting) | Native APIs |
 | Notes tool | Notion | Confluence, Coda, a database |
+| Task and issue tracker | Jira | Linear, GitHub Issues |
 | Warehouse stack | Object storage, Iceberg, serverless Spark, Athena, dbt | Snowflake, BigQuery, Databricks, Trino |
 | IaC | Terraform | Pulumi, CDK |
 | Calendar | A calendar service | Google Calendar, Outlook Calendar |

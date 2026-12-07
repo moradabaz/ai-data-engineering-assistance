@@ -40,6 +40,7 @@ An alert from DEA represents work that needs investigation or follow-up: link it
 - A request for a new data product, model, view, export or development goes to the configured feasibility-review routine.
 - Do not start implementation from this skill. The coding-agent workflow defines evidence review and the current safety gate; the human retains final authority over merge and deployment.
 - If a request needs a decision outside the configured authority, record the evidence and options and escalate it to the designated human owner.
+- When implementation tracking is approved, create or link the engineering issue using the [Jira task-management skill](../jira-task-management/SKILL.md). The Jira issue supplements the Data Request; it does not replace it.
 
 ## Query and privacy guardrails
 

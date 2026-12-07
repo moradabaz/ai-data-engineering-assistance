@@ -7,6 +7,7 @@ Downloaded account and plugin skills do not belong here unless they are explicit
 ## Included skills
 
 - [Data Request triage](data-requests/SKILL.md): decide when to answer directly, ask for context or create and route a tracked request.
+- [Jira task management](jira-task-management/SKILL.md): manage approved engineering issues in a configured Jira project.
 - [Data Incident Playbook](data-incident-playbook/SKILL.md): evidence-first triage with nine modular diagnostic references and fictional examples.
 - [dbt docs before queries](dbt-docs-first-query/SKILL.md): check governed definitions and model documentation before querying.
 - [Governed metrics lookup](governed-metrics-lookup/SKILL.md): select the source, scope, filters, units and freshness for a metric.
